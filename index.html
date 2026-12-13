@@ -6,15 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Amarjeet Singh — Software Engineer</title>
     <meta name="description"
-        content="Amarjeet Singh — Software Engineer building distributed backend systems in Go and Python on GCP and Azure: AI-powered room mapping at 10K+ RPS, event pipelines at ~1M events/day, and Airflow data platforms.">
+        content="Amarjeet Singh — Software Engineer building distributed backend systems in Go and Python on GCP and Azure: AI-powered room mapping serving ~5K RPS on GKE, event pipelines at ~1M events/day, Airflow data platforms, and a 5-service Azure → GCP migration.">
     <meta name="theme-color" content="#F4F1EA">
     <meta property="og:title" content="Amarjeet Singh — Software Engineer">
     <meta property="og:description"
-        content="Distributed backend systems in Go & Python on GCP and Azure. 10K+ RPS room mapping, ~1M events/day pipelines, Azure → GCP migration.">
+        content="Distributed backend systems in Go & Python on GCP and Azure. ~5K RPS room mapping on GKE, ~1M events/day pipelines, Azure → GCP migration, Prometheus/Grafana observability.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://amarjeet2003.github.io/">
 
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -542,7 +544,7 @@
                     <span class="status"><span class="led"></span>Open to opportunities</span>
                     <span>Loc <b>Gurgaon, IN</b></span>
                     <span>Local <b id="clock">IST --:--</b></span>
-                    <span>Rev <b>2026.09</b></span>
+                    <span>Rev <b>2026.12</b></span>
                 </div>
 
                 <div class="hero-grid">
@@ -550,9 +552,10 @@
                         <div class="hello reveal">// hi, I'm Amarjeet Singh — software engineer</div>
                         <h1 class="reveal d1">I build backend systems that <em class="s">hold up under load.</em></h1>
                         <p class="lede reveal d2">
-                            Distributed systems in <b>Go</b> and <b>Python</b> on <b>GCP</b> and <b>Azure</b>. I'm the
-                            primary author of three production systems at iOL — an AI-powered room-mapping platform, an
-                            analytics API and an Airflow data platform — and I led their migration from Azure to GCP.
+                            Distributed systems in <b>Go</b> and <b>Python</b> on <b>GCP</b> and <b>Azure</b>. I designed,
+                            built and own three production systems at iOL — an AI-powered room-mapping platform, the
+                            <b>iOL Pulse</b> analytics API and its data platform — and led their migration from Azure to GCP,
+                            onto <b>Cloud Run</b>, <b>GKE</b> and <b>Bigtable</b>.
                         </p>
                         <div class="hero-actions reveal d3">
                             <a href="#systems" class="btn btn-ink">See the systems
@@ -567,15 +570,15 @@
                         </div>
 
                         <div class="kpis reveal d3">
-                            <div class="kpi"><div class="n"><span class="count" data-to="10">0</span><small>K+</small></div><div class="l">Requests / sec</div></div>
+                            <div class="kpi"><div class="n">~<span class="count" data-to="400">0</span><small>M</small></div><div class="l">Requests / day</div></div>
                             <div class="kpi"><div class="n">~<span class="count" data-to="1">0</span><small>M</small></div><div class="l">Events / day</div></div>
-                            <div class="kpi"><div class="n"><span class="count" data-to="15.6" data-dec="1">0</span><small>M</small></div><div class="l">Rooms ingested</div></div>
+                            <div class="kpi"><div class="n"><span class="count" data-to="5">0</span></div><div class="l">Services → GCP</div></div>
                             <div class="kpi"><div class="n"><span class="count" data-to="4.5" data-dec="1">0</span><small>×</small></div><div class="l">Faster queries</div></div>
                         </div>
                     </div>
 
                     <!-- FIG. 01 — live architecture sketch -->
-                    <figure class="figure reveal d2" aria-label="Diagram of the room-mapping pipeline: 300+ supplier feeds flow through Go ingest workers and a message queue into an embedding-based matcher, a Redis/Bigtable cache, and an API serving 10K+ requests per second.">
+                    <figure class="figure reveal d2" aria-label="Diagram of the room-mapping pipeline: 300+ supplier feeds flow through Go ingest workers and a message queue into an embedding-based matcher, a Redis/Bigtable cache, and an API on GKE serving about 5K requests per second.">
                         <div class="fig-head"><span><b>Fig. 01</b> — Room-mapping pipeline</span><span class="live">Running</span></div>
                         <svg viewBox="0 0 520 330" role="img" aria-hidden="true">
                             <!-- edges -->
@@ -602,7 +605,7 @@
                             <!-- row 2 -->
                             <g class="d-node hot"><rect x="360" y="172" width="145" height="56" rx="6" /><text class="t" x="374" y="195">MATCHER</text><text class="st" x="374" y="214">Gemini embeddings</text><circle class="led" cx="492" cy="184" r="3" /></g>
                             <g class="d-node"><rect x="190" y="172" width="145" height="56" rx="6" /><text class="t" x="204" y="195">CACHE</text><text class="st" x="204" y="214">Redis · Bigtable</text><circle class="led" cx="322" cy="184" r="3" /></g>
-                            <g class="d-node"><rect x="15" y="172" width="150" height="56" rx="6" /><text class="t" x="29" y="195">MAPPING API</text><text class="st" x="29" y="214">Go · gzip · MGET</text><circle class="led" cx="152" cy="184" r="3" /></g>
+                            <g class="d-node"><rect x="15" y="172" width="150" height="56" rx="6" /><text class="t" x="29" y="195">MAPPING API</text><text class="st" x="29" y="214">Go · GKE · HPA</text><circle class="led" cx="152" cy="184" r="3" /></g>
                             <!-- sink -->
                             <g class="d-node"><rect x="200" y="280" width="118" height="40" rx="6" /><text class="t" x="214" y="305">BOOKING FLOW</text></g>
 
@@ -610,14 +613,14 @@
                             <text class="d-ann" x="420" y="130" text-anchor="end">~1M events/day</text>
                             <text class="d-ann" x="420" y="146" text-anchor="end">DLQ · idempotent</text>
                             <text class="d-ann" x="378" y="250">13.8M mappings</text>
-                            <text class="d-ann" x="104" y="262">10K+ RPS</text>
-                            <text class="d-ann" x="104" y="278">99%+ success</text>
+                            <text class="d-ann" x="104" y="262">~5K RPS · GKE</text>
+                            <text class="d-ann" x="104" y="278">p99 ≤10 ms</text>
                             <text class="d-ann" x="15" y="26">.jsonl.gz streams · 7 supplier APIs</text>
                             <path class="d-dim" d="M15 32 H165 M15 29 V35 M165 29 V35" />
                             <text class="d-ann" x="332" y="305">v3 · stable room clusters</text>
                         </svg>
                         <div class="fig-foot">
-                            <div>Scale<b>10K+ RPS</b></div>
+                            <div>Scale<b>~5K RPS</b></div>
                             <div>Coverage<b>138K hotels</b></div>
                             <div>Cloud<b>Azure → GCP</b></div>
                         </div>
@@ -629,9 +632,10 @@
         <!-- ================= TICKER ================= -->
         <div class="band" aria-hidden="true">
             <div class="band-track" id="band">
-                <span>10K+ requests / sec</span><span>99%+ success rate</span><span>~1M events / day</span>
+                <span>~5K requests / sec on GKE</span><span>~400M requests / day</span><span>p99 ≤10 ms</span><span>~1M events / day</span>
                 <span>15.6M rooms · 416K hotels</span><span>300+ supplier sources</span><span>4.5× faster dashboards</span>
-                <span>3 services migrated Azure → GCP</span><span>10 Airflow pipelines shipped</span><span>IEEE published</span>
+                <span>5 services migrated Azure → GCP</span><span>~680 GB Postgres → Cloud SQL</span><span>Prometheus · Grafana · Kibana</span>
+                <span>17 Airflow ETL pipelines</span><span>2M+ booking records</span><span>IEEE published</span>
             </div>
         </div>
 
@@ -647,10 +651,15 @@
                     <div class="about-copy reveal">
                         <p class="pull">Concurrency, throughput, fault tolerance — and making it all observable.</p>
                         <p>
-                            I'm a software engineer at <b>iOL</b>, where I build the systems behind a hotel-distribution
-                            analytics platform: <b>Go microservices</b> that match rooms across hundreds of suppliers,
-                            <b>event-driven pipelines</b> on Azure Service Bus and GCP Pub/Sub, and <b>Airflow ETL</b>
-                            that feeds PostgreSQL-backed dashboards.
+                            I'm a software engineer at <b>iOL</b>, where I designed and built the systems behind a
+                            hotel-distribution analytics platform from the ground up: <b>Go microservices</b> that match
+                            rooms across hundreds of suppliers, <b>event-driven pipelines</b> on Azure Service Bus and GCP
+                            Pub/Sub, and <b>iOL Pulse</b> — Go APIs and Airflow ETL feeding PostgreSQL-backed dashboards.
+                        </p>
+                        <p>
+                            In 2026 I led their move from Azure to <b>GCP</b>: Cloud Run, <b>GKE</b>, Cloud SQL,
+                            Bigtable, Pub/Sub and BigQuery. I also built the <b>Prometheus, Grafana and Elasticsearch</b>
+                            observability that shows what they are doing in production.
                         </p>
                         <p>
                             I care about systems that are <b>idempotent, recoverable and easy to reason about</b> —
@@ -664,7 +673,7 @@
                         </p>
                         <div class="tags">
                             <span class="tag-pill">distributed-systems</span><span class="tag-pill">event-driven</span>
-                            <span class="tag-pill">data-platforms</span><span class="tag-pill">cloud-migration</span>
+                            <span class="tag-pill">data-platforms</span><span class="tag-pill">cloud-migration</span><span class="tag-pill">kubernetes</span>
                             <span class="tag-pill">observability</span><span class="tag-pill">ai-in-production</span>
                         </div>
                     </div>
@@ -672,7 +681,7 @@
                         <div class="spec-head"><span>Spec sheet</span><span>AS-2026</span></div>
                         <dl>
                             <div class="row"><dt>Role</dt><dd>Software Engineer<small>Illusions Online Tech (iOL) · Oct 2024 — now</small></dd></div>
-                            <div class="row"><dt>Focus</dt><dd>Backend · Data platforms · Cloud<small>Go, Python, PostgreSQL, GCP, Azure</small></dd></div>
+                            <div class="row"><dt>Focus</dt><dd>Backend · Data platforms · Cloud<small>Go, Python, PostgreSQL, GCP, Kubernetes</small></dd></div>
                             <div class="row"><dt>Education</dt><dd>B.Tech, Computer Science<small>Manav Rachna University · 2021 — 2025 · CGPA 8.92</small></dd></div>
                             <div class="row"><dt>Published</dt><dd>IEEE Conference, Nov 2024<small>“UniVerse: A Comprehensive Solution to College Event Management”</small></dd></div>
                             <div class="row"><dt>Certified</dt><dd>AWS Academy Graduate<small>Cloud Architecting · Cloud Computing 101</small></dd></div>
@@ -701,17 +710,20 @@
                     <div>
                         <h3 class="job-role">Software Engineer <span class="now">NOW</span></h3>
                         <ul class="log">
-                            <li><span class="ltag hot">ai</span><span>Built an AI-powered <b>room-mapping microservice</b> (Go, Redis, PostgreSQL) using <b>Gemini embeddings</b> to match rooms across 300+ suppliers — 13.8M mappings, serving <b>10K+ RPS at 99%+ success</b>.</span></li>
-                            <li><span class="ltag hot">cloud</span><span>Migrated <b>3 production services from Azure to GCP</b> (Cloud Run, Cloud SQL, Pub/Sub, Bigtable, GCS) using cloud-agnostic cache/queue/storage layers and <b>Azure DevOps CI/CD</b> with health-gated deploys.</span></li>
-                            <li><span class="ltag">events</span><span>Architected event-driven pipelines on <b>Azure Service Bus</b> and <b>Event Hubs</b> processing <b>~1M events/day</b> — concurrent consumers, dead-letter reprocessing and idempotent writes; later ported to Pub/Sub.</span></li>
-                            <li><span class="ltag hot">perf</span><span>Cut dashboard query time <b>4.5× (6.8s → 1.5s)</b> and fixed rate-parity queries averaging 34s with a <b>46% failure rate</b> via targeted indexes, table partitioning, materialized views and N+1 removal.</span></li>
-                            <li><span class="ltag">ingest</span><span>Integrated <b>7 supplier APIs</b> (Expedia, Booking.com, Hilton…) ingesting <b>15.6M rooms across 416K hotels</b>; used LLMs to structure raw room data and streamed multi-GB feeds to eliminate OOM crashes.</span></li>
-                            <li><span class="ltag">cache</span><span>Designed a multi-scope <b>response cache</b> with ETL-run-aware invalidation and startup prewarming, then migrated it from <b>Redis to Cloud Bigtable</b> with per-key TTLs.</span></li>
-                            <li><span class="ltag">data</span><span>Built <b>10 of 17 Airflow ETL pipelines</b> in Go (bookings, currency, events, demand) into PostgreSQL, made crash-safe with resume manifests and <b>advisory locks</b>.</span></li>
-                            <li><span class="ltag">azure</span><span>Automated <b>custom-domain provisioning</b> for white-label client sites (GoDaddy DNS → Azure App Service → SSL).</span></li>
-                            <li><span class="ltag">obs</span><span>Implemented observability with <b>Elastic APM</b> distributed tracing and <b>New Relic</b> custom metrics and alerts.</span></li>
+                            <li><span class="ltag hot">ai</span><span>Built and owned an AI-powered <b>room-mapping microservice</b> from the ground up using Go, <b>Gemini embeddings</b>, Bigtable and PostgreSQL. It maps rooms across 300+ suppliers (13.8M mappings) and serves live search at <b>~5K RPS (~400M requests/day)</b>, with 99% of requests answered in <b>≤10 ms</b>.</span></li>
+                            <li><span class="ltag hot">cloud</span><span>Led the <b>Azure → GCP migration of 5 production services</b> and <b>~680 GB of PostgreSQL</b> (Cloud Run, GKE, Cloud SQL via DMS, Pub/Sub, Bigtable, GCS, Secret Manager). Built cloud-agnostic cache, queue and storage layers, ran a staged database, DNS and job cutover with a rollback at each step, and decommissioned Azure in Dec 2026.</span></li>
+                            <li><span class="ltag hot">k8s</span><span>Deployed room-mapping on <b>GKE</b> with an HPA, Workload Identity and Bigtable node autoscaling. Fixed a launch-day incident within a day: 5xx <b>1.4% → ~0</b> and median cache reads <b>~50 ms → under 5 ms</b>, by tuning the gRPC pool, GOMAXPROCS and log sampling.</span></li>
+                            <li><span class="ltag">obs</span><span>Built observability with <b>Prometheus + Grafana</b> (OpenTelemetry-style HTTP and cache metrics) and trace-correlated request logs in <b>Elasticsearch/Kibana</b>, cutting log volume by <b>over 99%</b>. Replaced New Relic with <b>Elastic APM</b>.</span></li>
+                            <li><span class="ltag">cache</span><span>Moved the Azure Redis caches to <b>Cloud Bigtable</b>: batch reads in one round trip, bulk writes, and per-key TTLs stored in cell timestamps, because Bigtable only expires data per column family.</span></li>
+                            <li><span class="ltag">ci/cd</span><span>Built <b>8 Azure DevOps YAML pipelines</b> (dev and prod for 4 services) on shared templates, with branch-gated production deploys and credentials in <b>Secret Manager</b>. Cut CI time from <b>600 s to 74 s</b>.</span></li>
+                            <li><span class="ltag hot">data</span><span>Built <b>iOL Pulse</b>, an internal analytics platform, from scratch — Go APIs and <b>17 Airflow ETL pipelines</b> for bookings, rate parity (BML), demand and pricing — on PostgreSQL with staging/raw/final layers and materialized views.</span></li>
+                            <li><span class="ltag">etl</span><span>Engineered the ETL/data-processing layer from the ground up, processing <b>2M+ booking records</b> and large-scale Elasticsearch data with parallel Go workers, incremental loads, bulk ingestion and partitioning; made pipelines crash-safe with resume manifests and <b>advisory locks</b>.</span></li>
+                            <li><span class="ltag">data</span><span>Replaced Elasticsearch analytics pipelines with <b>BigQuery</b>-fed serving tables (45.4M rows backfilled), freeing <b>45.8 GB</b> of production database storage.</span></li>
+                            <li><span class="ltag">events</span><span>Designed and built event-driven integrations for <b>7 supplier APIs</b> at <b>~1M events/day</b> on <b>Azure Service Bus / Event Hubs</b> with concurrent consumers, dead-letter reprocessing and idempotent writes; later ported to GCP Pub/Sub.</span></li>
+                            <li><span class="ltag hot">perf</span><span>Cut dashboard query time <b>4.5× (6.8s → 1.5s)</b> and fixed queries averaging 34s with a <b>46% failure rate</b>; implemented <b>Elastic APM</b> tracing and <b>New Relic</b> alerts.</span></li>
+                            <li><span class="ltag">api</span><span>Shipped the <b>Hotel Onboarding</b> and <b>Extranet</b> APIs, which write hotels, rooms, rate plans and promotions to iOL X in bulk pushes of up to <b>10,000 hotels</b> with retries on rate limits. Also built Front Desk virtual-card payments with OTP-protected card reveal.</span></li>
                         </ul>
-                        <div class="stack"><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>Bigtable</span><span>Elasticsearch</span><span>Airflow</span><span>Service Bus</span><span>Event Hubs</span><span>Pub/Sub</span><span>Cloud Run</span><span>Cloud SQL</span><span>Azure DevOps</span><span>Elastic APM</span><span>Gemini</span></div>
+                        <div class="stack"><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>Bigtable</span><span>Elasticsearch</span><span>Airflow</span><span>Service Bus</span><span>Event Hubs</span><span>Pub/Sub</span><span>Cloud Run</span><span>GKE</span><span>Cloud SQL</span><span>BigQuery</span><span>Kubernetes</span><span>Prometheus</span><span>Grafana</span><span>Kibana</span><span>Azure DevOps</span><span>Elastic APM</span><span>Gemini</span></div>
                     </div>
                 </article>
 
@@ -754,43 +766,45 @@
             <div class="container">
                 <div class="sec-head reveal">
                     <span class="sec-idx">03</span>
-                    <span class="sec-kicker">Selected systems · in production at iOL</span>
+                    <span class="sec-kicker">Built from the ground up · in production at iOL</span>
                     <h2 class="sec-title">Problem → approach → <em class="s">result.</em></h2>
                 </div>
 
                 <div class="sys-grid">
                     <article class="sys reveal">
-                        <div class="sys-top"><span class="id">SYS-01</span><span class="where">hotel-content · Go</span></div>
+                        <div class="sys-top"><span class="id">SYS-01</span><span class="where">built from scratch · Go</span></div>
                         <div class="sys-body">
                             <h3>Room-Mapping Platform</h3>
                             <p class="problem">Match the same physical room across 300+ supplier feeds — fast enough to sit in the booking path.</p>
                             <ul>
                                 <li><b>Gemini embeddings + cosine similarity</b> with penalty rules to match rooms within and across suppliers.</li>
-                                <li>Read path does <b>one Redis MGET</b>, parallel gzip decompression on a worker pool, and streams JSON back.</li>
+                                <li>Read path does <b>one batched cache read</b> (Redis MGET, now Bigtable ReadRows), parallel gzip decompression on a worker pool, and streams JSON back.</li>
                                 <li>7-day cache kept warm by daily batched refresh; v3 adds <b>stable room clusters</b> ranked across suppliers.</li>
+                                <li>Runs on <b>GKE</b> with a pod autoscaler and Bigtable node autoscaling; took over live search traffic in Dec 2026.</li>
                             </ul>
                             <div class="metrics">
-                                <div><b>10K+</b><span>req / sec</span></div>
-                                <div><b>99%+</b><span>success</span></div>
+                                <div><b>~5K</b><span>req / sec</span></div>
+                                <div><b>≤10 ms</b><span>p99</span></div>
                                 <div><b>13.8M</b><span>mappings</span></div>
                             </div>
                         </div>
                     </article>
 
                     <article class="sys reveal d1">
-                        <div class="sys-top"><span class="id">SYS-02</span><span class="where">3 services · Azure → GCP</span></div>
+                        <div class="sys-top"><span class="id">SYS-02</span><span class="where">5 services · Azure → GCP</span></div>
                         <div class="sys-body">
                             <h3>Azure → GCP Migration</h3>
-                            <p class="problem">Move three production services across clouds without rewriting them.</p>
+                            <p class="problem">Move five production services and their databases across clouds without rewriting them, and without any job running twice.</p>
                             <ul>
                                 <li>Built <b>cloud-agnostic interfaces</b> — cache (Redis | Bigtable), queue (Service Bus | Pub/Sub), storage (Blob | GCS) — picked per environment by config.</li>
-                                <li><b>Cloud Run</b> and a GCE-hosted Airflow on <b>Cloud SQL</b> over private IP, with secrets in Secret Manager.</li>
-                                <li><b>Azure DevOps pipelines</b> build to Artifact Registry and gate every deploy on a health check.</li>
+                                <li><b>Cloud Run</b>, <b>GKE</b> and a GCE-hosted Airflow on <b>Cloud SQL</b> over private IP; ~680 GB of PostgreSQL replicated with Database Migration Service.</li>
+                                <li><b>8 Azure DevOps pipelines</b> on shared templates, branch-gated production deploys, secrets in Secret Manager and 27 startup dependency checks.</li>
+                                <li>Staged cutover (database, then DNS through the load balancer and Cloud Armor, then scheduled jobs) with a rollback at each step; Azure decommissioned in Dec 2026.</li>
                             </ul>
                             <div class="metrics">
-                                <div><b>3</b><span>services moved</span></div>
+                                <div><b>5</b><span>services moved</span></div>
+                                <div><b>~680 GB</b><span>Postgres migrated</span></div>
                                 <div><b>0</b><span>code changes to switch</span></div>
-                                <div><b>5</b><span>GCP services adopted</span></div>
                             </div>
                         </div>
                     </article>
@@ -814,19 +828,56 @@
                     </article>
 
                     <article class="sys reveal d1">
-                        <div class="sys-top"><span class="id">SYS-04</span><span class="where">pulse · data + api</span></div>
+                        <div class="sys-top"><span class="id">SYS-04</span><span class="where">built from scratch · api + data</span></div>
                         <div class="sys-body">
-                            <h3>Pulse Analytics Data Platform</h3>
+                            <h3>iOL Pulse — Analytics Platform</h3>
                             <p class="problem">Turn bookings, demand and rate-parity data into dashboards that load in seconds — not timeouts.</p>
                             <ul>
-                                <li>Go + <b>Airflow</b> pipelines: extract → object storage → COPY to staging → transform → upsert → refresh materialized views.</li>
-                                <li><b>Partitioning</b>, targeted indexes and precomputed aggregates; <b>advisory-lock</b> run guards and crash-resume manifests.</li>
-                                <li>Multi-scope API cache invalidated per ETL run, moved from Redis to <b>Bigtable</b>; traced end-to-end with Elastic APM.</li>
+                                <li>Go APIs plus <b>17 Airflow ETL pipelines</b> for bookings, rate parity, demand and pricing on PostgreSQL with <b>staging → raw → final</b> layers and materialized views.</li>
+                                <li>ETL layer processes <b>2M+ booking records</b> and large-scale Elasticsearch data with parallel Go workers, incremental loads and bulk ingestion.</li>
+                                <li><b>Partitioning</b>, targeted indexes and an ETL-run-aware cache (Redis → Bigtable); crash-safe with resume manifests and <b>advisory locks</b>.</li>
+                                <li>Moved prebook and demand analytics from Elasticsearch to <b>BigQuery</b>-fed serving tables, freeing 45.8 GB of production storage.</li>
                             </ul>
                             <div class="metrics">
+                                <div><b>17</b><span>ETL pipelines</span></div>
+                                <div><b>2M+</b><span>booking records</span></div>
                                 <div><b>4.5×</b><span>faster queries</span></div>
-                                <div><b>10</b><span>pipelines built</span></div>
-                                <div><b>46%</b><span>failure rate fixed</span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="sys reveal">
+                        <div class="sys-top"><span class="id">SYS-05</span><span class="where">kubernetes · GKE</span></div>
+                        <div class="sys-body">
+                            <h3>Room-Mapping on GKE</h3>
+                            <p class="problem">Take live booking-search traffic, about 5K requests a second, from day one without timing out the caller.</p>
+                            <ul>
+                                <li>Deployment, Service, <b>HPA</b> and startup probes; pods reach Bigtable through <b>Workload Identity</b>, and releases ship through Azure DevOps with a rollout gate.</li>
+                                <li>Traced launch-day 500s to a 4-connection gRPC pool, GOMAXPROCS ignoring the CPU limit, and logging every request. All three were fixed the same day.</li>
+                                <li>Pod HPA plus <b>Bigtable node autoscaling</b>; watched the cutover live by scraping per-pod Prometheus metrics and Cloud Monitoring.</li>
+                            </ul>
+                            <div class="metrics">
+                                <div><b>1.4% → ~0</b><span>5xx rate</span></div>
+                                <div><b>50 → &lt;5 ms</b><span>median cache read</span></div>
+                                <div><b>~400M</b><span>req / day</span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="sys reveal d1">
+                        <div class="sys-top"><span class="id">SYS-06</span><span class="where">prometheus · grafana · elastic</span></div>
+                        <div class="sys-body">
+                            <h3>Observability Stack</h3>
+                            <p class="problem">See what a 5K-RPS service is doing without flooding the shared log cluster.</p>
+                            <ul>
+                                <li>OpenTelemetry-style HTTP metrics plus cache hit/miss and latency, scraped by <b>Prometheus</b> and shown on the shared <b>Grafana</b> dashboards.</li>
+                                <li>Non-blocking, batched log shipper to <b>Elasticsearch</b>: every entry carries a W3C trace ID and a request ID; success sampling, a Warning floor, and 499 for caller hang-ups.</li>
+                                <li>Replaced New Relic with <b>Elastic APM</b> behind a wrapper, so ~374 tracing call sites compiled unchanged; cut a <b>Kibana</b> dashboard query from over 40 s to ~3 s.</li>
+                            </ul>
+                            <div class="metrics">
+                                <div><b>&gt;99%</b><span>less log volume</span></div>
+                                <div><b>374</b><span>call sites unchanged</span></div>
+                                <div><b>40 → 3 s</b><span>dashboard query</span></div>
                             </div>
                         </div>
                     </article>
@@ -860,6 +911,7 @@
                             <li><i class="devicon-postgresql-plain colored"></i>PostgreSQL</li>
                             <li><i class="devicon-redis-plain colored"></i>Redis</li>
                             <li><span class="gl">BT</span>Cloud Bigtable</li>
+                            <li><span class="gl">BQ</span>BigQuery</li>
                             <li><i class="devicon-elasticsearch-plain colored"></i>Elasticsearch</li>
                             <li><i class="devicon-apachekafka-original"></i>Kafka · MySQL</li>
                             <li><span class="gl">SB</span>Service Bus · Pub/Sub</li>
@@ -869,11 +921,11 @@
                     <div class="sg">
                         <h4>Cloud &amp; DevOps <b>C</b></h4>
                         <ul>
-                            <li><i class="devicon-googlecloud-plain colored"></i>GCP <small>Run · SQL · GCS</small></li>
+                            <li><i class="devicon-googlecloud-plain colored"></i>GCP <small>Run · GKE · SQL</small></li>
                             <li><i class="devicon-azure-plain colored"></i>Azure <small>App Svc · Blob</small></li>
                             <li><i class="devicon-amazonwebservices-plain-wordmark colored"></i>AWS</li>
                             <li><i class="devicon-docker-plain colored"></i>Docker</li>
-                            <li><i class="devicon-kubernetes-plain colored"></i>Kubernetes</li>
+                            <li><i class="devicon-kubernetes-plain colored"></i>Kubernetes <small>GKE · HPA</small></li>
                             <li><i class="devicon-apacheairflow-plain colored"></i>Apache Airflow</li>
                             <li><i class="devicon-azuredevops-plain colored"></i>Azure DevOps CI/CD</li>
                         </ul>
@@ -883,7 +935,9 @@
                         <ul>
                             <li><span class="gl">APM</span>Elastic APM</li>
                             <li><span class="gl">NR</span>New Relic</li>
+                            <li><i class="devicon-prometheus-original colored"></i>Prometheus</li>
                             <li><i class="devicon-grafana-plain colored"></i>Grafana</li>
+                            <li><i class="devicon-kibana-plain colored"></i>Elasticsearch · Kibana</li>
                             <li><img src="assets/images/ai/gemini.svg" alt="" width="20" height="20">Gemini · embeddings</li>
                             <li><img src="assets/images/ai/openai.svg" alt="" width="20" height="20">OpenAI</li>
                             <li><img src="assets/images/ai/claude.svg" alt="" width="20" height="20">Claude Code</li>

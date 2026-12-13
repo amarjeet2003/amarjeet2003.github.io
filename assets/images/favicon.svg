@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38" width="38" height="38">
+  <!-- "AS" mark, same as the site header: card square, ink border, signal-orange corner -->
+  <rect x="1" y="1" width="32" height="32" rx="5.5" fill="#FBFAF6" stroke="#16181D" stroke-width="2"/>
+  <path fill="#16181D" fill-rule="evenodd"
+        d="M10 10.5H13.6L17.3 24.5H14.3L13.51 21.5H10.09L9.3 24.5H6.3Z M10.67 19.3H12.93L11.8 15.04Z"/>
+  <path fill="none" stroke="#16181D" stroke-width="3"
+        d="M26 14.2C25.5 12.8 24.4 12 22.9 12C21.1 12 19.9 13 19.9 14.4C19.9 16 21.2 16.7 23 17.3C25 17.9 26.2 18.7 26.2 20.4C26.2 22 24.9 23 23 23C21.3 23 20 22.3 19.6 20.8"/>
+  <rect x="29.5" y="29.5" width="8.5" height="8.5" rx="2" fill="#F0532B"/>
+</svg>
