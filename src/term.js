@@ -44,7 +44,6 @@ const HELP = `<span class="w">commands</span>
   <span class="c">kubectl delete pod</span> &lt;name&gt;   go on, kill one
   <span class="c">git log</span>              career, one line per commit
   <span class="c">neofetch</span>             system info
-  <span class="c">theme</span> [light|dark]   switch theme
   <span class="c">resume</span> · <span class="c">email</span> · <span class="c">github</span> · <span class="c">linkedin</span>
   <span class="c">sudo hire amarjeet</span>   the important one
   <span class="c">clear</span> · <span class="c">history</span> · <span class="c">exit</span>
@@ -145,14 +144,8 @@ Builds distributed backend systems in Go and Python: ~5K RPS room mapping on GKE
         date: () => new Date().toString(),
         ping: (a) => `PING ${esc(a[0] || 'amarjeet')}: 64 bytes, time=4.6 ms <span class="m">(post-launch-day cache read)</span>`,
         echo: (a) => esc(a.join(' ')),
-        theme: (a) => {
-            const want = (a[0] || '').toLowerCase();
-            if (want && want !== 'light' && want !== 'dark') return '<span class="m">usage: theme [light|dark]</span>';
-            if (want === AS.theme()) return `<span class="m">already ${want}</span>`;
-            return `<span class="m">theme →</span> ${AS.toggleTheme($('#themeBtn'))}`;
-        },
         resume: () => { window.open(RESUME, '_blank', 'noopener'); return '<span class="m">opening résumé…</span>'; },
-        email: () => { AS.copy(EMAIL, 'Email copied · ' + EMAIL); return `<span class="c">${EMAIL}</span> <span class="m">(copied)</span>`; },
+        email: () => { AS.copy(EMAIL, 'Email copied'); return `<span class="c">${EMAIL}</span> <span class="m">(copied)</span>`; },
         github: () => { window.open('https://github.com/amarjeet2003', '_blank', 'noopener'); return '<span class="m">opening github…</span>'; },
         linkedin: () => { window.open('https://www.linkedin.com/in/amarjeet2003/', '_blank', 'noopener'); return '<span class="m">opening linkedin…</span>'; },
         sudo: (a) => {

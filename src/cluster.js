@@ -2,6 +2,7 @@
 // Bigtable node autoscaling and request particles from the load balancer.
 import { AS, $, clamp, fmt } from './as.js';
 import { Surface, loop, spark, alpha } from './canvas.js';
+import { spring } from './spring.js';
 
 const CAP = 1000;           // req/s one pod can serve
 const TARGET = 0.6;         // HPA cpu target
@@ -58,7 +59,7 @@ export function initCluster() {
     function kill(name) {
         const p = name ? pods.find((x) => x.name === name && (x.state === 'ready' || x.state === 'pending')) : ready()[(Math.random() * ready().length) | 0];
         if (!p) return null;
-        setState(p, 'killed', 'OOMKilled · deleted');
+        setState(p, 'killed', 'OOMKilled, deleted');
         burst += 0.006 + (u > 0.85 ? 0.01 : 0);
         event(`pod/${p.name} deleted`, 'bad');
         setTimeout(() => { p.el.remove(); pods = pods.filter((x) => x !== p); layout(); }, 900);
@@ -151,7 +152,7 @@ export function initCluster() {
         pods.forEach((p) => {
             const i = p.el.querySelector('.cpu i');
             const v = p.state === 'ready' ? Math.min(1.2, u * (0.92 + Math.random() * 0.16)) : 0;
-            i.style.width = Math.min(100, v * 100) + '%';
+            spring(i, '--p', Math.min(1, v), { response: 0.45 });
             i.className = v > 1 ? 'max' : v > 0.75 ? 'hot' : '';
         });
         const push = (a, v) => { a.push(v); if (a.length > HIST) a.shift(); };
@@ -203,7 +204,7 @@ export function initCluster() {
         chaos = on; chaosT = 600;
         chaosBtn.setAttribute('aria-pressed', on);
         chaosBtn.textContent = `Chaos monkey: ${on ? 'on' : 'off'}`;
-        event(on ? 'chaos monkey released 🐒' : 'chaos monkey caught', on ? 'warn' : 'info');
+        event(on ? 'chaos monkey released' : 'chaos monkey caught', on ? 'warn' : 'info');
     };
     chaosBtn?.addEventListener('click', () => setChaos(!chaos));
     $('#spike')?.addEventListener('click', () => { spikeUntil = Date.now() + 6000; event(`traffic spike ×1.8 → ${fmt(rps * 1.8)} req/s for 6 s`, 'warn'); });
@@ -211,7 +212,8 @@ export function initCluster() {
     for (let i = 0; i < 2; i++) addPod(true);
     event('deployment/room-mapping: 2/2 replicas available', 'ok');
     requestAnimationFrame(layout);
-    setInterval(tick, TICK);
+    // the simulation pauses while it is off screen or the tab is hidden
+    setInterval(() => { if (!document.hidden && AS.loopVisible(cv)) tick(); }, TICK);
     tick();
 
     AS.cluster = {

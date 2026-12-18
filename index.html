@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Amarjeet Singh — Software Engineer</title>
+    <title>Amarjeet Singh, software engineer</title>
     <meta name="description"
-        content="Amarjeet Singh — Software Engineer building distributed backend systems in Go and Python on GCP and Azure: AI-powered room mapping serving ~5K RPS on GKE, event pipelines at ~1M events/day, Airflow data platforms, and a 5-service Azure → GCP migration.">
-    <meta name="theme-color" content="#0A0B0D">
-    <meta property="og:title" content="Amarjeet Singh — Software Engineer">
+        content="Amarjeet Singh, a software engineer building distributed backend systems in Go and Python on GCP and Azure: AI-powered room mapping serving ~5K RPS on GKE, event pipelines at ~1M events/day, Airflow data platforms, and a 5-service Azure → GCP migration.">
+    <meta name="theme-color" content="#05070C">
+    <meta property="og:title" content="Amarjeet Singh, software engineer">
     <meta property="og:description"
         content="Follow one request through the systems I built: ~5K RPS room mapping on GKE, ~1M events/day pipelines, an Azure → GCP migration. Then break them in the live playgrounds.">
     <meta property="og:type" content="website">
@@ -19,19 +19,7 @@
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 
 
-    <script>
-        (function () {
-            var d = document.documentElement, t = null, seen = null;
-            d.className += ' js';
-            try { t = localStorage.getItem('theme'); } catch (e) { }
-            if (t === 'paper') t = 'light';
-            if (t !== 'light') t = 'dark';
-            d.setAttribute('data-theme', t);
-            var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-            try { seen = sessionStorage.getItem('booted'); } catch (e) { }
-            if (!rm && !seen) d.className += ' boot-on';
-        })();
-    </script>
+    <script>document.documentElement.className += ' js';</script>
     <link rel="stylesheet" href="/src/styles.css">
 </head>
 
@@ -47,24 +35,19 @@
 
     <a class="skip" href="#main">Skip to content</a>
 
-    <div class="boot" id="boot" aria-hidden="true"><pre id="bootLog"></pre><span class="boot-skip">click or press any key to skip</span></div>
-    <div class="spot" aria-hidden="true"></div>
-    <div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div></div>
-    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
     <!-- ================= NAV ================= -->
     <header class="nav" id="nav">
         <div class="container nav-inner">
-            <a href="#top" class="brand" aria-label="Amarjeet Singh — home" data-magnetic>
+            <a href="#top" class="brand" aria-label="Amarjeet Singh, home">
                 <span class="mark">AS</span><span class="brand-name">amarjeet<span class="dim">.singh</span></span>
             </a>
             <nav class="nav-links" id="navLinks" aria-label="Primary">
-                <a href="#systems"><i>01</i>Systems</a>
-                <a href="#experience"><i>02</i>Experience</a>
-                <a href="#stack"><i>03</i>Stack</a>
-                <a href="#projects"><i>04</i>Projects</a>
-                <a href="#about"><i>05</i>About</a>
-                <a href="#contact"><i>06</i>Contact</a>
+                <a href="#systems">Systems</a>
+                <a href="#experience">Experience</a>
+                <a href="#stack">Stack</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
             </nav>
             <div class="nav-actions">
                 <button type="button" class="kbd-btn" id="paletteBtn" aria-label="Open command palette">
@@ -74,11 +57,7 @@
                 <button type="button" class="icon-btn" id="termBtn" aria-label="Open terminal" title="Terminal (~)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"/></svg>
                 </button>
-                <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
-                    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-                    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
-                </button>
-                <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-solid btn-sm nav-resume" data-magnetic>Résumé ↗</a>
+                <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-solid btn-sm nav-resume" aria-label="Résumé, PDF in a new tab">Résumé <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
                 <button type="button" class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
                 </button>
@@ -92,78 +71,57 @@
         <section class="hero" id="top">
             <canvas class="hero-gl" id="heroGl" aria-hidden="true"></canvas>
             <div class="container">
-                <div class="hero-meta reveal">
-                    <span class="status"><span class="led"></span>Open to opportunities</span>
-                    <span>Gurgaon, IN</span>
-                    <span id="clock">IST --:--</span>
-                    <span class="hide-sm">Press <kbd>~</kbd> for a terminal</span>
-                </div>
-
                 <div class="hero-grid">
-                    <div class="hero-copy">
-                        <p class="hello reveal">// hi, I'm Amarjeet Singh — software engineer</p>
+                    <div class="hero-copy" id="heroCopy">
+                        <p class="hello reveal">Hi, I’m Amarjeet Singh, a backend engineer in Gurgaon, open to new roles.</p>
                         <h1 class="hero-title" aria-label="I build backend systems that hold up under load.">
                             <span class="ln"><span>I build backend</span></span>
-                            <span class="ln"><span>systems that</span></span>
-                            <span class="ln"><span><em class="s load" id="underLoad">hold up under load.</em></span></span>
+                            <span class="ln"><span>systems that hold</span></span>
+                            <span class="ln"><span>up under load.</span></span>
                         </h1>
-                        <p class="lede reveal d1">
-                            Distributed systems in <b>Go</b> and <b>Python</b> on <b>GCP</b> and <b>Azure</b>. I designed,
-                            built and own three production systems at iOL — an AI-powered room-mapping platform, the
-                            <b>iOL Pulse</b> analytics API and its data platform — and led their migration from Azure to GCP,
-                            onto <b>Cloud Run</b>, <b>GKE</b> and <b>Bigtable</b>.
-                        </p>
+                        <p class="lede reveal d1">I design, build and run three production systems at iOL in <b>Go</b> and <b>Python</b>, and led their move from Azure to <b>GCP</b>.</p>
                         <div class="hero-cta reveal d2">
-                            <a href="#systems" class="btn btn-solid" data-magnetic>Follow a request <svg aria-hidden="true"><use href="#i-down"/></svg></a>
-                            <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>Résumé <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+                            <a href="#systems" class="btn btn-solid">Follow a request <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                            <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Résumé <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
                             <div class="socials">
-                                <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
-                                <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><svg aria-hidden="true"><use href="#i-in"/></svg></a>
-                                <a href="mailto:amarjeetsingh4333@gmail.com" aria-label="Email" data-magnetic><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+                                <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+                                <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+                                <a href="mailto:amarjeetsingh4333@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
                             </div>
-                        </div>
-
-                        <div class="served reveal d3">
-                            <span class="served-n" id="served">0</span>
-                            <span class="served-l">requests served by room-mapping since you opened this page <em>(estimated at ~5K RPS)</em></span>
-                        </div>
-                        <div class="kpis reveal d3">
-                            <div class="kpi"><div class="n">~<span class="count" data-to="400">0</span><small>M</small></div><div class="l">Requests / day</div></div>
-                            <div class="kpi"><div class="n">~<span class="count" data-to="1">0</span><small>M</small></div><div class="l">Events / day</div></div>
-                            <div class="kpi"><div class="n"><span class="count" data-to="5">0</span></div><div class="l">Services → GCP</div></div>
-                            <div class="kpi"><div class="n"><span class="count" data-to="4.5" data-dec="1">0</span><small>×</small></div><div class="l">Faster queries</div></div>
                         </div>
                     </div>
 
                     <div class="hero-visual reveal d2">
-                        <figure class="panel sysmap" aria-label="Live map of the room-mapping system: supplier feeds flow through Go ingest workers and a queue into a Gemini-embedding matcher, a Bigtable cache and a Go API on GKE, then into bookings and the iOL Pulse analytics platform.">
-                            <div class="panel-head"><span><b>room-mapping</b> · prod · gke</span><span class="live">live</span></div>
-                            <div class="sysmap-stage">
-                                <canvas id="sysmap" aria-hidden="true"></canvas>
-                                <div class="sysmap-tip" id="sysmapTip"></div>
+                        <div class="trace" id="trace">
+                            <p class="trace-head"><span>trace <b>4bf92f3a</b></span><span>GET /rooms/match <span class="ok">200</span></span></p>
+                            <div class="trace-body" id="traceBody">
+                                <ol class="rows" id="traceRows" aria-label="Spans of one request, one per system">
+                                    <li><button type="button" class="row" data-target="ingest" style="--l:0;--w:24" aria-controls="drill" aria-expanded="false"><span class="rk">supplier.ingest</span><span class="rt"><span class="bar"></span><span class="rv">~1M events/day</span></span></button></li>
+                                    <li><button type="button" class="row" data-target="match" style="--l:16;--w:24" aria-controls="drill" aria-expanded="false"><span class="rk">matcher.embed</span><span class="rt"><span class="bar"></span><span class="rv">13.8M mappings</span></span></button></li>
+                                    <li><button type="button" class="row flip" data-target="serve" style="--l:32;--w:30" aria-controls="drill" aria-expanded="false"><span class="rk">api.serve</span><span class="rt"><span class="bar"></span><span class="rv">p99 ≤10 ms</span></span></button></li>
+                                    <li><button type="button" class="row flip" data-target="observe" style="--l:46;--w:20" aria-controls="drill" aria-expanded="false"><span class="rk">otel.observe</span><span class="rt"><span class="bar"></span><span class="rv">5xx 1.4% → ~0</span></span></button></li>
+                                    <li><button type="button" class="row flip" data-target="migrate" style="--l:58;--w:22" aria-controls="drill" aria-expanded="false"><span class="rk">cloud.cutover</span><span class="rt"><span class="bar"></span><span class="rv">5 services moved</span></span></button></li>
+                                    <li><button type="button" class="row flip" data-target="analyze" style="--l:72;--w:19" aria-controls="drill" aria-expanded="false"><span class="rk">pulse.etl</span><span class="rt"><span class="bar"></span><span class="rv">4.5× faster</span></span></button></li>
+                                    <li><button type="button" class="row flip end" data-target="response" style="--l:91;--w:9" aria-controls="drill" aria-expanded="false"><span class="rk">http.response</span><span class="rt"><span class="bar"></span><span class="rv">200</span></span></button></li>
+                                </ol>
+                                <span class="trace-cur" id="traceCur" aria-hidden="true"></span>
                             </div>
-                            <div class="panel-foot">
-                                <div>Throughput<b>~5K RPS</b></div>
-                                <div>p99<b>≤10 ms</b></div>
-                                <div>Mappings<b>13.8M</b></div>
-                            </div>
-                        </figure>
-                        <p class="hint">hover or tap a node · jump to its stop</p>
+                            <p class="trace-foot"><span>Pick a span to see the system behind it</span><button type="button" id="traceReplay">Replay</button></p>
+                            <section class="drill" id="drill" hidden aria-labelledby="drillTitle">
+                                <span class="drill-k" id="drillKey"></span>
+                                <h2 id="drillTitle" tabindex="-1"></h2>
+                                <p id="drillText"></p>
+                                <div class="drill-figs" id="drillFigs"></div>
+                                <div class="drill-actions">
+                                    <a class="btn btn-solid btn-sm" id="drillGo" href="#ingest">Go to this stop</a>
+                                    <button type="button" class="btn btn-ghost btn-sm" id="drillBack">Back to trace</button>
+                                </div>
+                            </section>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="scroll-cue" aria-hidden="true"><span>scroll</span><i></i></div>
         </section>
-
-        <!-- ================= TICKER ================= -->
-        <div class="band" aria-hidden="true">
-            <div class="band-skew" id="bandSkew"><div class="band-track" id="band">
-                <span>~5K requests / sec on GKE</span><span>~400M requests / day</span><span>p99 ≤10 ms</span><span>~1M events / day</span>
-                <span>15.6M rooms · 416K hotels</span><span>300+ supplier sources</span><span>4.5× faster dashboards</span>
-                <span>5 services migrated Azure → GCP</span><span>~680 GB Postgres → Cloud SQL</span><span>Prometheus · Grafana · Kibana</span>
-                <span>17 Airflow ETL pipelines</span><span>2M+ booking records</span><span>IEEE published</span>
-            </div></div>
-        </div>
 
         <!-- ================= SYSTEMS / STORY ================= -->
         <section id="systems" class="story">
@@ -171,27 +129,38 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">01</span>
                     <div>
-                        <p class="kicker" data-scramble>Systems · built from the ground up · in production at iOL</p>
-                        <h2 class="sec-title">Follow one room from a supplier feed <em class="s">to a booking.</em></h2>
-                        <p class="sec-sub">Six stops, six systems I designed and own. Every stop has something you can poke at. The simulations are illustrative; the numbers beside them are real.</p>
+                        <h2 class="sec-title">Follow one room from a supplier feed to a booking.</h2>
+                        <p class="sec-sub">Six stops, six systems I designed, built and run in production at iOL. Every stop has something you can poke at. The simulations are illustrative; the numbers beside them are real.</p>
                     </div>
                 </header>
 
                 <div class="story-body" id="storyBody">
-                    <div class="spine" aria-hidden="true"><div class="spine-track"></div><div class="spine-fill" id="spineFill"></div><div class="packet" id="packet"></div></div>
+                    <nav class="rail" id="rail" aria-label="Request trace: jump to a stop">
+                        <div class="rail-in">
+                            <p class="rail-head"><span class="rail-id">trace <b>4bf92f3a</b></span><span class="rail-key" id="railKey" aria-hidden="true">supplier.ingest</span></p>
+                            <ol class="rail-rows">
+                            <li><a class="rail-row" href="#ingest" style="--l:0;--w:24"><span class="rk">supplier.ingest</span><span class="rail-t"><span class="rail-bar"><i></i></span></span></a></li>
+                            <li><a class="rail-row" href="#match" style="--l:16;--w:24"><span class="rk">matcher.embed</span><span class="rail-t"><span class="rail-bar"><i></i></span></span></a></li>
+                            <li><a class="rail-row" href="#serve" style="--l:32;--w:30"><span class="rk">api.serve</span><span class="rail-t"><span class="rail-bar"><i></i></span></span></a></li>
+                            <li><a class="rail-row" href="#observe" style="--l:46;--w:20"><span class="rk">otel.observe</span><span class="rail-t"><span class="rail-bar"><i></i></span></span></a></li>
+                            <li><a class="rail-row" href="#migrate" style="--l:58;--w:22"><span class="rk">cloud.cutover</span><span class="rail-t"><span class="rail-bar"><i></i></span></span></a></li>
+                            <li><a class="rail-row" href="#analyze" style="--l:72;--w:19"><span class="rk">pulse.etl</span><span class="rail-t"><span class="rail-bar"><i></i></span></span></a></li>
+                            <li><a class="rail-row end" href="#response" style="--l:91;--w:9"><span class="rk">http.response</span><span class="rail-t"><span class="rail-bar"><i></i></span></span></a></li>
+                            </ol>
+                        </div>
+                    </nav>
 
                     <!-- STOP 01 · INGEST -->
                     <article class="chapter" id="ingest" data-span="supplier.ingest">
-                        <div class="stop" aria-hidden="true"><span>01</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 01 · Ingest</p>
+                                <p class="ch-kicker"><b>supplier.ingest</b>Stop 1 of 6</p>
                                 <h3>Supplier ingestion &amp; event pipeline</h3>
                                 <p class="problem">Keep millions of rooms fresh from 7 supplier APIs without dropping a message.</p>
                             </div>
                             <div class="ch-detail">
                                 <ul class="points">
-                                    <li>Service Bus producer–consumer with <b>batched sends</b>, concurrent workers, lock renewal and <b>dead-letter reprocessing</b>; later ported to GCP Pub/Sub.</li>
+                                    <li>Service Bus producers and consumers with <b>batched sends</b>, concurrent workers, lock renewal and <b>dead-letter reprocessing</b>; later ported to GCP Pub/Sub.</li>
                                     <li><b>Idempotent upserts</b> so retries are always safe; multi-GB .jsonl.gz feeds streamed in batches to kill OOM crashes.</li>
                                     <li>LLMs turn unstructured supplier room text into structured attributes; sources merge into <b>718K master hotels</b>.</li>
                                 </ul>
@@ -203,9 +172,9 @@
                             </div>
                         </div>
                         <div class="ch-play">
-                            <p class="play-hint">→ break it: inject a malformed message, send a duplicate, then replay the DLQ.</p>
+                            <p class="play-hint"><b>Break it</b>Inject a malformed message, send a duplicate, then replay the DLQ.</p>
                             <div class="panel play" id="queuePlay">
-                                <div class="panel-head"><span><b>ingest</b> · producers → queue → consumers</span><span class="tag-ill">simulated</span></div>
+                                <div class="panel-head"><span><b>ingest</b><span class="dv" aria-hidden="true"></span>producers → queue → consumers</span><span class="tag-ill">simulated</span></div>
                                 <div class="play-stage q-stage"><canvas id="qCanvas" aria-hidden="true"></canvas></div>
                                 <div class="q-stats">
                                     <div><b id="qOk">0</b><span>processed</span></div>
@@ -225,10 +194,9 @@
 
                     <!-- STOP 02 · MATCH -->
                     <article class="chapter" id="match" data-span="matcher.embed">
-                        <div class="stop" aria-hidden="true"><span>02</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 02 · Match</p>
+                                <p class="ch-kicker"><b>matcher.embed</b>Stop 2 of 6</p>
                                 <h3>AI room-mapping platform</h3>
                                 <p class="problem">The same physical room, described 300 different ways. Match it fast enough to sit in the booking path.</p>
                             </div>
@@ -246,9 +214,9 @@
                             </div>
                         </div>
                         <div class="ch-play">
-                            <p class="play-hint">→ pick a room, then drag the threshold and watch matches flip.</p>
+                            <p class="play-hint"><b>Try it</b>Pick a room, then drag the threshold and watch matches flip.</p>
                             <div class="panel play" id="matcher">
-                                <div class="panel-head"><span><b>matcher</b> · embeddings · cosine · penalties</span><span class="tag-ill">illustrative scores</span></div>
+                                <div class="panel-head"><span><b>matcher</b><span class="dv" aria-hidden="true"></span>embeddings<span class="dv" aria-hidden="true"></span>cosine<span class="dv" aria-hidden="true"></span>penalties</span><span class="tag-ill">illustrative scores</span></div>
                                 <div class="m-body">
                                     <p class="m-label">Supplier A room</p>
                                     <div class="seg" id="mQuery" role="tablist" aria-label="Choose a supplier A room">
@@ -261,7 +229,7 @@
                                     <ol class="m-list" id="mList" aria-live="polite"></ol>
                                     <div class="m-thresh">
                                         <label for="mTh">Match threshold</label>
-                                        <input type="range" id="mTh" min="0.70" max="0.95" step="0.01" value="0.82" data-cursor="drag">
+                                        <input type="range" id="mTh" min="0.70" max="0.95" step="0.01" value="0.82">
                                         <b id="mThVal">0.82</b>
                                     </div>
                                 </div>
@@ -271,10 +239,9 @@
 
                     <!-- STOP 03 · SERVE -->
                     <article class="chapter wide" id="serve" data-span="api.serve">
-                        <div class="stop" aria-hidden="true"><span>03</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 03 · Serve</p>
+                                <p class="ch-kicker"><b>api.serve</b>Stop 3 of 6</p>
                                 <h3>Room-mapping on GKE</h3>
                                 <p class="problem">Take live booking-search traffic, about 5K requests a second, from day one without timing out the caller.</p>
                             </div>
@@ -292,20 +259,20 @@
                             </div>
                         </div>
                         <div class="ch-play">
-                            <p class="play-hint">→ drag traffic to launch-day load, then click any pod to kill it. Watch the HPA and ReplicaSet heal it.</p>
+                            <p class="play-hint"><b>Break it</b>Drag traffic to launch-day load, then click any pod to kill it. Watch the HPA and ReplicaSet heal it.</p>
                             <div class="panel play cluster" id="cluster">
-                                <div class="panel-head"><span><b>deployment/room-mapping</b> · gke · hpa <span class="hide-sm">· simulated</span></span><span class="live" id="clStatus">healthy</span></div>
+                                <div class="panel-head"><span><b>deployment/room-mapping</b><span class="dv" aria-hidden="true"></span>gke<span class="dv" aria-hidden="true"></span>hpa <span class="hide-sm"><span class="dv" aria-hidden="true"></span>simulated</span></span><span class="live" id="clStatus">healthy</span></div>
                                 <div class="cl-grid">
                                     <div class="cl-left">
                                         <div class="cl-stage" id="clStage">
                                             <canvas id="clCanvas" aria-hidden="true"></canvas>
-                                            <div class="cl-lb">ingress · load balancer</div>
+                                            <div class="cl-lb">ingress, load balancer</div>
                                             <div class="cl-pods" id="clPods" role="group" aria-label="Pods. Activate a pod to kill it."></div>
                                         </div>
                                         <div class="cl-ctrl">
                                             <label for="rps"><span>Incoming traffic</span><span><b id="rpsVal">1,200</b> req/s</span></label>
-                                            <input type="range" id="rps" min="100" max="6000" step="100" value="1200" data-cursor="drag">
-                                            <div class="cl-ticks"><span>100</span><span class="mid">~5K · launch day</span><span>6K</span></div>
+                                            <input type="range" id="rps" min="100" max="6000" step="100" value="1200">
+                                            <div class="cl-ticks"><span>100</span><span class="mid">~5K on launch day</span><span>6K</span></div>
                                             <div class="cl-btns">
                                                 <button type="button" class="chip-btn danger" id="killPod">Kill a pod</button>
                                                 <button type="button" class="chip-btn" id="chaosMode" aria-pressed="false">Chaos monkey: off</button>
@@ -318,9 +285,9 @@
                                             <div class="gauge"><span>served</span><b id="gRps">0</b><small>req/s</small><canvas class="spark" id="sRps" aria-hidden="true"></canvas></div>
                                             <div class="gauge"><span>p99 latency</span><b id="gP99">0</b><small>ms</small><canvas class="spark" id="sP99" aria-hidden="true"></canvas></div>
                                             <div class="gauge"><span>5xx</span><b id="gErr">0</b><small>%</small><canvas class="spark" id="sErr" aria-hidden="true"></canvas></div>
-                                            <div class="gauge"><span>pods ready</span><b id="gPods">2/2</b><small>hpa 2–12</small><canvas class="spark" id="sPods" aria-hidden="true"></canvas></div>
+                                            <div class="gauge"><span>pods ready</span><b id="gPods">2/2</b><small>hpa 2 to 12</small><canvas class="spark" id="sPods" aria-hidden="true"></canvas></div>
                                         </div>
-                                        <div class="bt-line"><span>bigtable nodes · autoscaling</span><b id="gBt">2</b></div>
+                                        <div class="bt-line"><span>bigtable nodes, autoscaling</span><b id="gBt">2</b></div>
                                         <div class="events" id="clEvents"></div>
                                     </div>
                                 </div>
@@ -330,10 +297,9 @@
 
                     <!-- STOP 04 · OBSERVE -->
                     <article class="chapter" id="observe" data-span="otel.observe">
-                        <div class="stop" aria-hidden="true"><span>04</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 04 · Observe</p>
+                                <p class="ch-kicker"><b>otel.observe</b>Stop 4 of 6</p>
                                 <h3>Observability &amp; the launch-day incident</h3>
                                 <p class="problem">See what a 5K-RPS service is doing without flooding the shared log cluster, and fix it the day it breaks.</p>
                             </div>
@@ -351,17 +317,17 @@
                             </div>
                         </div>
                         <div class="ch-play">
-                            <p class="play-hint">→ it's launch day and the 500s are climbing. Ship the three fixes I shipped.</p>
+                            <p class="play-hint"><b>Fix it</b>It’s launch day and the 500s are climbing. Ship the three fixes I shipped.</p>
                             <div class="panel play incident" id="incident">
-                                <div class="panel-head"><span><b>incident</b> · launch day · room-mapping</span><span class="sev" id="incSev">sev-2 · open</span></div>
+                                <div class="panel-head"><span><b>incident</b><span class="dv" aria-hidden="true"></span>launch day<span class="dv" aria-hidden="true"></span>room-mapping</span><span class="sev" id="incSev">sev-2<span class="dv" aria-hidden="true"></span>open</span></div>
                                 <div class="inc-metrics">
                                     <div class="gauge big bad" id="incErrG"><span>5xx rate</span><b id="incErr">1.40</b><small>%</small><canvas class="spark" id="incErrS" aria-hidden="true"></canvas></div>
                                     <div class="gauge big warn" id="incLatG"><span>median cache read</span><b id="incLat">50</b><small>ms</small><canvas class="spark" id="incLatS" aria-hidden="true"></canvas></div>
                                 </div>
-                                <p class="inc-hint">Three root causes · ship the fixes in any order</p>
+                                <p class="inc-hint">Three root causes. Ship the fixes in any order.</p>
                                 <div class="fixes">
                                     <button type="button" class="fix" data-fix="pool" aria-pressed="false"><span class="fix-sw" aria-hidden="true"></span><span class="fix-t">gRPC connection pool</span><span class="fix-d"><s>4 connections</s> → sized for the load</span><span class="fix-why">Every Bigtable read queued behind a four-connection pool.</span></button>
-                                    <button type="button" class="fix" data-fix="gomax" aria-pressed="false"><span class="fix-sw" aria-hidden="true"></span><span class="fix-t">GOMAXPROCS</span><span class="fix-d"><s>all node cores</s> → the container's CPU limit</span><span class="fix-why">Go scheduled for the whole node, then hit the pod's CPU limit.</span></button>
+                                    <button type="button" class="fix" data-fix="gomax" aria-pressed="false"><span class="fix-sw" aria-hidden="true"></span><span class="fix-t">GOMAXPROCS</span><span class="fix-d"><s>all node cores</s> → the container’s CPU limit</span><span class="fix-why">Go scheduled for the whole node, then hit the pod’s CPU limit.</span></button>
                                     <button type="button" class="fix" data-fix="logs" aria-pressed="false"><span class="fix-sw" aria-hidden="true"></span><span class="fix-t">Request logging</span><span class="fix-d"><s>every request</s> → sampled, Warning floor</span><span class="fix-why">A log line per request at 5K RPS put I/O on the hot path.</span></button>
                                 </div>
                                 <div class="inc-foot"><div class="inc-log" id="incLog" aria-live="polite"></div><button type="button" class="chip-btn sm" id="incReset">Reset</button></div>
@@ -371,10 +337,9 @@
 
                     <!-- STOP 05 · MIGRATE -->
                     <article class="chapter" id="migrate" data-span="cloud.cutover">
-                        <div class="stop" aria-hidden="true"><span>05</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 05 · Migrate</p>
+                                <p class="ch-kicker"><b>cloud.cutover</b>Stop 5 of 6</p>
                                 <h3>Azure → GCP migration</h3>
                                 <p class="problem">Move five production services and their databases across clouds without rewriting them, and without any job running twice.</p>
                             </div>
@@ -393,17 +358,17 @@
                             </div>
                         </div>
                         <div class="ch-play">
-                            <p class="play-hint">→ run the cutover one step at a time, and roll back whenever you like.</p>
+                            <p class="play-hint"><b>Run it</b>Step through the cutover, and roll back whenever you like.</p>
                             <div class="panel play mig" id="mig">
-                                <div class="panel-head"><span><b>cutover</b> · azure → gcp · staged</span><span id="migStep">step 0/4</span></div>
+                                <div class="panel-head"><span><b>cutover</b><span class="dv" aria-hidden="true"></span>azure → gcp<span class="dv" aria-hidden="true"></span>staged</span><span id="migStep">step 0/4</span></div>
                                 <div class="mig-cfg" id="migCfg"></div>
                                 <div class="mig-traffic">
-                                    <div class="lbl"><span>live traffic</span><span id="migPct">100% azure · 0% gcp</span></div>
+                                    <div class="lbl"><span>live traffic</span><span id="migPct">100% azure, 0% gcp</span></div>
                                     <div class="tbar"><span class="az"></span><span class="gc"></span></div>
                                 </div>
                                 <div class="mig-cols"><span>azure</span><span></span><span>gcp</span></div>
                                 <div class="mig-rows">
-                                    <div class="mrow" data-k="compute"><span class="k">compute · 5 services</span><div class="mbox az">App Service</div><div class="mlink"></div><div class="mbox gcp">Cloud Run · GKE</div></div>
+                                    <div class="mrow" data-k="compute"><span class="k">compute, 5 services</span><div class="mbox az">App Service</div><div class="mlink"></div><div class="mbox gcp">Cloud Run · GKE</div></div>
                                     <div class="mrow" data-k="db"><span class="k">database</span><div class="mbox az">PostgreSQL</div><div class="mlink"></div><div class="mbox gcp">Cloud SQL<span class="mprog"><i id="dbProg"></i></span><small id="dbTxt">0 / 680 GB</small></div></div>
                                     <div class="mrow" data-k="cache"><span class="k">cache</span><div class="mbox az">Redis</div><div class="mlink"></div><div class="mbox gcp">Bigtable</div></div>
                                     <div class="mrow" data-k="queue"><span class="k">queue</span><div class="mbox az">Service Bus</div><div class="mlink"></div><div class="mbox gcp">Pub/Sub</div></div>
@@ -413,7 +378,7 @@
                                 <div class="mig-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                                 <p class="mig-note" id="migNote" aria-live="polite"></p>
                                 <div class="play-ctrl">
-                                    <button type="button" class="chip-btn primary" id="migNext">Next step →</button>
+                                    <button type="button" class="chip-btn primary" id="migNext">Next step</button>
                                     <button type="button" class="chip-btn" id="migBack">↶ Roll back</button>
                                     <button type="button" class="chip-btn" id="migReplay">Replay all</button>
                                 </div>
@@ -423,11 +388,10 @@
 
                     <!-- STOP 06 · ANALYZE -->
                     <article class="chapter" id="analyze" data-span="pulse.etl">
-                        <div class="stop" aria-hidden="true"><span>06</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 06 · Analyze</p>
-                                <h3>iOL Pulse — analytics platform</h3>
+                                <p class="ch-kicker"><b>pulse.etl</b>Stop 6 of 6</p>
+                                <h3>iOL Pulse analytics platform</h3>
                                 <p class="problem">Turn bookings, demand and rate-parity data into dashboards that load in seconds, not timeouts.</p>
                             </div>
                             <div class="ch-detail">
@@ -447,9 +411,9 @@
                             </div>
                         </div>
                         <div class="ch-play">
-                            <p class="play-hint">→ the before/after numbers, raced at real proportions.</p>
+                            <p class="play-hint"><b>Race it</b>The before and after numbers, raced at their real proportions.</p>
                             <div class="panel play" id="races">
-                                <div class="panel-head"><span><b>before → after</b> · real numbers</span><button type="button" class="chip-btn sm" id="raceBtn">Race again</button></div>
+                                <div class="panel-head"><span><b>before → after</b><span class="dv" aria-hidden="true"></span>real numbers</span><button type="button" class="chip-btn sm" id="raceBtn">Race again</button></div>
                                 <div class="race-list">
                                     <div class="race" data-before="6.8" data-after="1.5" data-unit="s" data-dec="1">
                                         <div class="race-h"><span>Pulse dashboard query</span><b class="race-x">4.5× faster</b></div>
@@ -467,7 +431,7 @@
                                         <div class="lane after"><span>after</span><span class="track"><span class="bar"></span></span><span class="t">0.0 s</span></div>
                                     </div>
                                     <div class="race" data-before="50" data-after="4.6" data-unit="ms" data-dec="1" data-bl="~50 ms" data-al="&lt;5 ms">
-                                        <div class="race-h"><span>Median cache read · launch day</span><b class="race-x">10× faster</b></div>
+                                        <div class="race-h"><span>Median cache read on launch day</span><b class="race-x">10× faster</b></div>
                                         <div class="lane before"><span>before</span><span class="track"><span class="bar"></span></span><span class="t">0.0 ms</span></div>
                                         <div class="lane after"><span>after</span><span class="track"><span class="bar"></span></span><span class="t">0.0 ms</span></div>
                                     </div>
@@ -476,10 +440,9 @@
                         </div>
                     </article>
 
-                    <div class="story-end reveal" data-span="http.response">
-                        <div class="stop" aria-hidden="true"><span>✓</span></div>
+                    <div class="story-end reveal" id="response" data-span="http.response">
                         <span class="ok">200 OK</span>
-                        <p>That's one room's journey: supplier feed, match, cache, booking, dashboard. <b>Here's the person who built the road.</b></p>
+                        <p>That’s one room’s journey: supplier feed, match, cache, booking, dashboard. <b>Here’s the person who built the road.</b></p>
                     </div>
                 </div>
             </div>
@@ -491,9 +454,8 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">02</span>
                     <div>
-                        <p class="kicker" data-scramble>Experience · 2023 — now</p>
-                        <h2 class="sec-title">Where I've <em class="s">shipped.</em></h2>
-                        <p class="sec-sub">My career as a commit graph. Open any commit for the full story, or filter by area.</p>
+                        <h2 class="sec-title">Where I’ve shipped.</h2>
+                        <p class="sec-sub">My career since 2023 as a commit graph. Open any commit for the full story, or filter by area.</p>
                     </div>
                 </header>
 
@@ -514,30 +476,30 @@
                     <div class="gl-body">
                         <svg class="gl-graph" id="glGraph" aria-hidden="true"></svg>
                         <ol class="gl-list" id="glList">
-                            <li class="cm-tag" data-lane="0"><span><b>tag: v3</b> · Oct 2024 — present · Gurgaon, Haryana</span><span class="role">Software Engineer <span class="now">now</span></span><span class="co">Illusions Online Tech India (iOL)</span></li>
-                            <li class="cm" data-lane="0" data-kind="ai"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">a3f9c1e</span><span class="cm-type">feat(ai)</span><span class="cm-msg">AI room-mapping service — ~5K RPS, p99 ≤10 ms</span><span class="cm-head">HEAD → main</span></button><div class="cm-body"><div><p>Built and owned an AI-powered <b>room-mapping microservice</b> from the ground up using Go, <b>Gemini embeddings</b>, Bigtable and PostgreSQL. It maps rooms across 300+ suppliers (13.8M mappings) and serves live search at <b>~5K RPS (~400M requests/day)</b>, with 99% of requests answered in <b>≤10 ms</b>.</p></div></div></li>
+                            <li class="cm-tag" data-lane="0"><span><b>tag: v3</b> Oct 2024 to now, Gurgaon, Haryana</span><span class="role">Software Engineer <span class="now">now</span></span><span class="co">Illusions Online Tech India (iOL)</span></li>
+                            <li class="cm" data-lane="0" data-kind="ai"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">a3f9c1e</span><span class="cm-type">feat(ai)</span><span class="cm-msg">AI room-mapping service: ~5K RPS, p99 ≤10 ms</span><span class="cm-head">HEAD → main</span></button><div class="cm-body"><div><p>Built and owned an AI-powered <b>room-mapping microservice</b> from the ground up using Go, <b>Gemini embeddings</b>, Bigtable and PostgreSQL. It maps rooms across 300+ suppliers (13.8M mappings) and serves live search at <b>~5K RPS (~400M requests/day)</b>, with 99% of requests answered in <b>≤10 ms</b>.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="cloud"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">7b2d04f</span><span class="cm-type">feat(cloud)</span><span class="cm-msg">Migrate 5 services + ~680 GB Postgres, Azure → GCP</span></button><div class="cm-body"><div><p>Led the <b>Azure → GCP migration of 5 production services</b> and <b>~680 GB of PostgreSQL</b> (Cloud Run, GKE, Cloud SQL via DMS, Pub/Sub, Bigtable, GCS, Secret Manager). Built cloud-agnostic cache, queue and storage layers, ran a staged database, DNS and job cutover with a rollback at each step, and decommissioned Azure in Dec 2026.</p></div></div></li>
-                            <li class="cm" data-lane="0" data-kind="k8s cloud"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">e91c6a2</span><span class="cm-type">fix(k8s)</span><span class="cm-msg">GKE launch-day incident — 5xx 1.4% → ~0</span></button><div class="cm-body"><div><p>Deployed room-mapping on <b>GKE</b> with an HPA, Workload Identity and Bigtable node autoscaling. Fixed a launch-day incident within a day: 5xx <b>1.4% → ~0</b> and median cache reads <b>~50 ms → under 5 ms</b>, by tuning the gRPC pool, GOMAXPROCS and log sampling.</p></div></div></li>
+                            <li class="cm" data-lane="0" data-kind="k8s cloud"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">e91c6a2</span><span class="cm-type">fix(k8s)</span><span class="cm-msg">GKE launch-day incident: 5xx 1.4% → ~0</span></button><div class="cm-body"><div><p>Deployed room-mapping on <b>GKE</b> with an HPA, Workload Identity and Bigtable node autoscaling. Fixed a launch-day incident within a day: 5xx <b>1.4% → ~0</b> and median cache reads <b>~50 ms → under 5 ms</b>, by tuning the gRPC pool, GOMAXPROCS and log sampling.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="obs"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">4f0b7d3</span><span class="cm-type">feat(obs)</span><span class="cm-msg">Prometheus + Grafana, trace-correlated logs, −99% volume</span></button><div class="cm-body"><div><p>Built observability with <b>Prometheus + Grafana</b> (OpenTelemetry-style HTTP and cache metrics) and trace-correlated request logs in <b>Elasticsearch/Kibana</b>, cutting log volume by <b>over 99%</b>. Replaced New Relic with <b>Elastic APM</b>.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="cloud perf"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">c58e219</span><span class="cm-type">refactor(cache)</span><span class="cm-msg">Azure Redis → Cloud Bigtable with per-key TTLs</span></button><div class="cm-body"><div><p>Moved the Azure Redis caches to <b>Cloud Bigtable</b>: batch reads in one round trip, bulk writes, and per-key TTLs stored in cell timestamps, because Bigtable only expires data per column family.</p></div></div></li>
-                            <li class="cm" data-lane="0" data-kind="cloud perf"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">1d7a9e4</span><span class="cm-type">ci</span><span class="cm-msg">8 Azure DevOps pipelines — CI 600 s → 74 s</span></button><div class="cm-body"><div><p>Built <b>8 Azure DevOps YAML pipelines</b> (dev and prod for 4 services) on shared templates, with branch-gated production deploys and credentials in <b>Secret Manager</b>. Cut CI time from <b>600 s to 74 s</b>.</p></div></div></li>
-                            <li class="cm" data-lane="0" data-kind="data"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">9a64f0c</span><span class="cm-type">feat(data)</span><span class="cm-msg">iOL Pulse — Go APIs + 17 Airflow ETL pipelines</span></button><div class="cm-body"><div><p>Built <b>iOL Pulse</b>, an internal analytics platform, from scratch — Go APIs and <b>17 Airflow ETL pipelines</b> for bookings, rate parity (BML), demand and pricing — on PostgreSQL with staging/raw/final layers and materialized views.</p></div></div></li>
+                            <li class="cm" data-lane="0" data-kind="cloud perf"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">1d7a9e4</span><span class="cm-type">ci</span><span class="cm-msg">8 Azure DevOps pipelines: CI 600 s → 74 s</span></button><div class="cm-body"><div><p>Built <b>8 Azure DevOps YAML pipelines</b> (dev and prod for 4 services) on shared templates, with branch-gated production deploys and credentials in <b>Secret Manager</b>. Cut CI time from <b>600 s to 74 s</b>.</p></div></div></li>
+                            <li class="cm" data-lane="0" data-kind="data"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">9a64f0c</span><span class="cm-type">feat(data)</span><span class="cm-msg">iOL Pulse: Go APIs + 17 Airflow ETL pipelines</span></button><div class="cm-body"><div><p>Built <b>iOL Pulse</b>, an internal analytics platform, from scratch: Go APIs and <b>17 Airflow ETL pipelines</b> for bookings, rate parity (BML), demand and pricing, on PostgreSQL with staging/raw/final layers and materialized views.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="data"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">62e3b1d</span><span class="cm-type">feat(etl)</span><span class="cm-msg">Crash-safe ETL over 2M+ bookings with advisory locks</span></button><div class="cm-body"><div><p>Engineered the ETL/data-processing layer from the ground up, processing <b>2M+ booking records</b> and large-scale Elasticsearch data with parallel Go workers, incremental loads, bulk ingestion and partitioning; made pipelines crash-safe with resume manifests and <b>advisory locks</b>.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="data perf"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">f04c8a7</span><span class="cm-type">perf(data)</span><span class="cm-msg">Elasticsearch → BigQuery serving tables, −45.8 GB</span></button><div class="cm-body"><div><p>Replaced Elasticsearch analytics pipelines with <b>BigQuery</b>-fed serving tables (45.4M rows backfilled), freeing <b>45.8 GB</b> of production database storage.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="events"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">3b9e5d2</span><span class="cm-type">feat(events)</span><span class="cm-msg">7 supplier APIs at ~1M events/day with DLQ replay</span></button><div class="cm-body"><div><p>Designed and built event-driven integrations for <b>7 supplier APIs</b> at <b>~1M events/day</b> on <b>Azure Service Bus / Event Hubs</b> with concurrent consumers, dead-letter reprocessing and idempotent writes; later ported to GCP Pub/Sub.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="perf obs"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">8c1f7a0</span><span class="cm-type">perf(db)</span><span class="cm-msg">Dashboard queries 4.5× faster (6.8 s → 1.5 s)</span></button><div class="cm-body"><div><p>Cut dashboard query time <b>4.5× (6.8 s → 1.5 s)</b> and fixed queries averaging 34 s with a <b>46% failure rate</b>; implemented <b>Elastic APM</b> tracing and <b>New Relic</b> alerts.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="api"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">d26a4e9</span><span class="cm-type">feat(api)</span><span class="cm-msg">Hotel Onboarding + Extranet APIs, 10K-hotel bulk pushes</span></button><div class="cm-body"><div><p>Shipped the <b>Hotel Onboarding</b> and <b>Extranet</b> APIs, which write hotels, rooms, rate plans and promotions to iOL X in bulk pushes of up to <b>10,000 hotels</b> with retries on rate limits. Also built Front Desk virtual-card payments with OTP-protected card reveal.</p></div></div></li>
 
-                            <li class="cm-tag" data-lane="0"><span><b>tag: v2</b> · Jun 2024 — Sep 2024 · Gurgaon, Haryana</span><span class="role">Software Intern</span><span class="co">Illusions Online Tech India (iOL)</span></li>
-                            <li class="cm" data-lane="0" data-kind="ai"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">0e7b3c5</span><span class="cm-type">feat(ai)</span><span class="cm-msg">Room dedup with Gemini embeddings — &gt;30% fewer duplicates</span></button><div class="cm-body"><div><p>Built room <b>deduplication services</b> using Python, cosine similarity and <b>Gemini embeddings</b>, reducing duplicate hotel rooms across suppliers by <b>over 30%</b>; deployed on Azure Web App.</p></div></div></li>
+                            <li class="cm-tag" data-lane="0"><span><b>tag: v2</b> Jun 2024 to Sep 2024, Gurgaon, Haryana</span><span class="role">Software Intern</span><span class="co">Illusions Online Tech India (iOL)</span></li>
+                            <li class="cm" data-lane="0" data-kind="ai"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">0e7b3c5</span><span class="cm-type">feat(ai)</span><span class="cm-msg">Room dedup with Gemini embeddings: &gt;30% fewer duplicates</span></button><div class="cm-body"><div><p>Built room <b>deduplication services</b> using Python, cosine similarity and <b>Gemini embeddings</b>, reducing duplicate hotel rooms across suppliers by <b>over 30%</b>; deployed on Azure Web App.</p></div></div></li>
                             <li class="cm" data-lane="0" data-kind="events"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">b48d1f6</span><span class="cm-type">feat(events)</span><span class="cm-msg">Event Hubs producers for 4 supplier feeds</span></button><div class="cm-body"><div><p>Built <b>Azure Event Hubs</b> producers streaming hotel content from 4 suppliers (Expedia, DerbySoft, TGX, Hilton).</p></div></div></li>
                             <li class="cm" data-lane="0" data-merge data-kind=""><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">5e0d2a8</span><span class="cm-type">merge</span><span class="cm-msg">Merge branch 'internship/virtuaqaptive'</span></button><div class="cm-body"><div><p>Two months, remote: a meeting-transcription system shipped end to end, from Django to AWS.</p></div></div></li>
 
-                            <li class="cm-tag" data-lane="1"><span><b>tag: v1</b> · Jun 2023 — Jul 2023 · Remote</span><span class="role">Python Software Engineer Intern</span><span class="co">Virtuaqaptive Consulting Services</span></li>
+                            <li class="cm-tag" data-lane="1"><span><b>tag: v1</b> Jun 2023 to Jul 2023, remote</span><span class="role">Python Software Engineer Intern</span><span class="co">Virtuaqaptive Consulting Services</span></li>
                             <li class="cm" data-lane="1" data-kind="ai"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">71c9e3b</span><span class="cm-type">feat(ai)</span><span class="cm-msg">Meeting transcription with AssemblyAI + OpenAI</span></button><div class="cm-body"><div><p>Built a Django <b>meeting-transcription system</b> with AssemblyAI and OpenAI, integrated with Google Meet, MS Teams and Zoom.</p></div></div></li>
                             <li class="cm" data-lane="1" data-kind="cloud"><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">2af6d90</span><span class="cm-type">chore(cloud)</span><span class="cm-msg">Ship on AWS EC2, S3, CloudWatch with Docker + CI/CD</span></button><div class="cm-body"><div><p>Deployed on <b>AWS</b> (EC2, S3, CloudWatch) with Docker and CI/CD for high availability.</p></div></div></li>
 
-                            <li class="cm" data-lane="0" data-root data-kind=""><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">0c4a1b2</span><span class="cm-type">init</span><span class="cm-msg">B.Tech Computer Science — Manav Rachna University</span></button><div class="cm-body"><div><p>2021 — 2025 · CGPA 8.92. Published <i>“UniVerse: A Comprehensive Solution to College Event Management”</i> at an IEEE conference (Nov 2024). AWS Academy Graduate: Cloud Architecting and Cloud Computing 101.</p></div></div></li>
+                            <li class="cm" data-lane="0" data-root data-kind=""><button type="button" class="cm-h" aria-expanded="false"><span class="cm-hash">0c4a1b2</span><span class="cm-type">init</span><span class="cm-msg">B.Tech Computer Science, Manav Rachna University</span></button><div class="cm-body"><div><p>2021 to 2025, CGPA 8.92. Published <i>“UniVerse: A Comprehensive Solution to College Event Management”</i> at an IEEE conference (Nov 2024). AWS Academy Graduate: Cloud Architecting and Cloud Computing 101.</p></div></div></li>
                         </ol>
                     </div>
                 </div>
@@ -550,23 +512,22 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">03</span>
                     <div>
-                        <p class="kicker" data-scramble>Stack</p>
-                        <h2 class="sec-title">Tools I reach for, <em class="s">and where they ended up.</em></h2>
-                        <p class="sec-sub">Hover a tool to see which systems it powers. Hover a system to see what it's made of.</p>
+                        <h2 class="sec-title">Tools I reach for, and where they ended up.</h2>
+                        <p class="sec-sub">Hover a tool to see which systems it powers. Hover a system to see what it’s made of.</p>
                     </div>
                 </header>
 
                 <div class="panel sg-wrap reveal" id="stackGraph">
                     <svg class="sg-lines" id="sgLines" aria-hidden="true"></svg>
                     <div class="sg-tools">
-                        <div class="sg-group"><h4>Languages &amp; frameworks</h4><div class="chips">
+                        <div class="sg-group"><h3>Languages &amp; frameworks</h3><div class="chips">
                             <button type="button" class="tool" data-t="go">Go<small>primary</small></button>
                             <button type="button" class="tool" data-t="py">Python</button>
                             <button type="button" class="tool" data-t="sql">SQL</button>
-                            <button type="button" class="tool" data-t="django">Django · DRF</button>
-                            <button type="button" class="tool" data-t="rest">REST · OpenAPI</button>
+                            <button type="button" class="tool" data-t="django">Django, DRF</button>
+                            <button type="button" class="tool" data-t="rest">REST, OpenAPI</button>
                         </div></div>
-                        <div class="sg-group"><h4>Data &amp; messaging</h4><div class="chips">
+                        <div class="sg-group"><h3>Data &amp; messaging</h3><div class="chips">
                             <button type="button" class="tool" data-t="pg">PostgreSQL</button>
                             <button type="button" class="tool" data-t="redis">Redis</button>
                             <button type="button" class="tool" data-t="bt">Cloud Bigtable</button>
@@ -578,8 +539,8 @@
                             <button type="button" class="tool" data-t="celery">Celery</button>
                             <button type="button" class="tool" data-t="kafka">Kafka</button>
                         </div></div>
-                        <div class="sg-group"><h4>Cloud &amp; DevOps</h4><div class="chips">
-                            <button type="button" class="tool" data-t="gke">GKE · Kubernetes</button>
+                        <div class="sg-group"><h3>Cloud &amp; DevOps</h3><div class="chips">
+                            <button type="button" class="tool" data-t="gke">GKE, Kubernetes</button>
                             <button type="button" class="tool" data-t="run">Cloud Run</button>
                             <button type="button" class="tool" data-t="csql">Cloud SQL</button>
                             <button type="button" class="tool" data-t="airflow">Airflow</button>
@@ -588,7 +549,7 @@
                             <button type="button" class="tool" data-t="azure">Azure</button>
                             <button type="button" class="tool" data-t="aws">AWS</button>
                         </div></div>
-                        <div class="sg-group"><h4>Observability &amp; AI</h4><div class="chips">
+                        <div class="sg-group"><h3>Observability &amp; AI</h3><div class="chips">
                             <button type="button" class="tool" data-t="prom">Prometheus</button>
                             <button type="button" class="tool" data-t="graf">Grafana</button>
                             <button type="button" class="tool" data-t="kib">Kibana</button>
@@ -600,17 +561,17 @@
                         </div></div>
                     </div>
                     <div class="sg-systems">
-                        <button type="button" class="sys-node" data-s="rm" data-uses="go gemini bt redis pg gke prom graf rest"><b>Room-mapping platform</b><span>stops 02 · 03</span></button>
-                        <button type="button" class="sys-node" data-s="ing" data-uses="go sb eh pubsub pg"><b>Ingestion &amp; events</b><span>stop 01</span></button>
-                        <button type="button" class="sys-node" data-s="obs" data-uses="go prom graf es kib apm"><b>Observability</b><span>stop 04</span></button>
-                        <button type="button" class="sys-node" data-s="mig" data-uses="run gke csql pg pubsub sb bt redis airflow ado azure docker"><b>Azure → GCP migration</b><span>stop 05</span></button>
-                        <button type="button" class="sys-node" data-s="pulse" data-uses="go py sql pg csql airflow redis bt bq es rest"><b>iOL Pulse analytics</b><span>stop 06</span></button>
-                        <button type="button" class="sys-node" data-s="dedup" data-uses="py gemini eh azure"><b>Room dedup</b><span>internship · iOL</span></button>
-                        <button type="button" class="sys-node" data-s="meet" data-uses="py django openai aws docker"><b>Meeting transcription</b><span>internship · Virtuaqaptive</span></button>
-                        <button type="button" class="sys-node" data-s="rent" data-uses="py django pg celery redis docker"><b>RentEase</b><span>personal</span></button>
-                        <button type="button" class="sys-node" data-s="uni" data-uses="py django rest azure"><b>UniVerse</b><span>personal · IEEE</span></button>
+                        <button type="button" class="sys-node" data-s="rm" data-uses="go gemini bt redis pg gke prom graf rest"><b>Room-mapping platform</b><span>Stops 2 and 3</span></button>
+                        <button type="button" class="sys-node" data-s="ing" data-uses="go sb eh pubsub pg"><b>Ingestion &amp; events</b><span>Stop 1</span></button>
+                        <button type="button" class="sys-node" data-s="obs" data-uses="go prom graf es kib apm"><b>Observability</b><span>Stop 4</span></button>
+                        <button type="button" class="sys-node" data-s="mig" data-uses="run gke csql pg pubsub sb bt redis airflow ado azure docker"><b>Azure → GCP migration</b><span>Stop 5</span></button>
+                        <button type="button" class="sys-node" data-s="pulse" data-uses="go py sql pg csql airflow redis bt bq es rest"><b>iOL Pulse analytics</b><span>Stop 6</span></button>
+                        <button type="button" class="sys-node" data-s="dedup" data-uses="py gemini eh azure"><b>Room dedup</b><span>Internship at iOL</span></button>
+                        <button type="button" class="sys-node" data-s="meet" data-uses="py django openai aws docker"><b>Meeting transcription</b><span>Internship at Virtuaqaptive</span></button>
+                        <button type="button" class="sys-node" data-s="rent" data-uses="py django pg celery redis docker"><b>RentEase</b><span>Personal</span></button>
+                        <button type="button" class="sys-node" data-s="uni" data-uses="py django rest azure"><b>UniVerse</b><span>Personal, IEEE paper</span></button>
                     </div>
-                    <p class="sg-readout" id="sgReadout" aria-live="polite">27 tools · 9 systems · hover anything</p>
+                    <p class="sg-readout" id="sgReadout" aria-live="polite">27 tools and 9 systems. Hover or tap anything.</p>
                 </div>
             </div>
         </section>
@@ -621,73 +582,66 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">04</span>
                     <div>
-                        <p class="kicker" data-scramble>Personal projects</p>
-                        <h2 class="sec-title">Things I build <em class="s">after hours.</em></h2>
+                        <h2 class="sec-title">Things I build after hours.</h2>
                     </div>
                 </header>
 
-                <div class="prj-grid">
-                    <article class="panel prj spot-card reveal" data-tilt>
-                        <div class="prj-top">
-                            <div>
-                                <div class="prj-id">PRJ-01 · Python · Django</div>
-                                <h3>RentEase</h3>
-                                <div class="tagline">Rental management for owners and tenants, from billing to backups.</div>
-                            </div>
-                            <span class="badge">Payments</span>
+                <div class="prj-list">
+                    <article class="prj reveal">
+                        <div class="prj-meta">
+                            <span class="prj-no">01</span>
+                            <h3>RentEase</h3>
+                            <p class="tagline">Rental management for owners and tenants, from billing to backups.</p>
+                            <div class="stack"><span>Django</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span><span>Razorpay</span><span>Google Drive API</span><span>Docker</span><span>Caddy</span></div>
                         </div>
                         <ul class="points">
-                            <li>Owner and tenant dashboards, itemized monthly billing and <b>Razorpay payment links</b> with automated email/SMS reminders.</li>
+                            <li>Owner and tenant dashboards, itemized monthly billing and <b>Razorpay payment links</b> with automated email and SMS reminders.</li>
                             <li>Signature-verified, <b>idempotent webhooks</b> with DB constraints that prevent duplicate billing; Google OAuth and magic-link login.</li>
                             <li>Google Drive document uploads offloaded to <b>Celery</b> workers with retries.</li>
                             <li>Deployed with <b>Docker Compose</b> (Gunicorn, Caddy HTTPS, Postgres, Redis) on DigitalOcean with nightly backups.</li>
                         </ul>
-                        <div class="stack"><span>Django</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span><span>Razorpay</span><span>Google Drive API</span><span>Docker</span><span>Caddy</span></div>
                     </article>
 
-                    <article class="panel prj spot-card reveal d1" data-tilt>
-                        <div class="prj-top">
-                            <div>
-                                <div class="prj-id">PRJ-02 · DRF · Azure</div>
-                                <h3>UniVerse</h3>
-                                <div class="tagline">College event management, published at an IEEE conference.</div>
-                            </div>
-                            <span class="badge">IEEE</span>
+                    <article class="prj reveal">
+                        <div class="prj-meta">
+                            <span class="prj-no">02</span>
+                            <h3>UniVerse</h3>
+                            <p class="tagline">College event management, published at an IEEE conference.</p>
+                            <div class="stack"><span>Django REST Framework</span><span>Azure</span><span>REST APIs</span><span>OTP auth</span></div>
                         </div>
                         <ul class="points">
                             <li>Event platform with <b>user registration</b>, an admin dashboard and <b>clan points tracking</b>.</li>
                             <li><b>OTP-based password recovery</b>, certificate generation and soft-delete accounts.</li>
                             <li>REST APIs built with Django REST Framework and <b>hosted on Azure</b>.</li>
-                            <li>Paper: <i>“UniVerse: A Comprehensive Solution to College Event Management”</i> (IEEE, Nov 2024).</li>
+                            <li>Paper: <cite>UniVerse: A Comprehensive Solution to College Event Management</cite> (IEEE, Nov 2024).</li>
                         </ul>
-                        <div class="stack"><span>Django REST Framework</span><span>Azure</span><span>REST APIs</span><span>OTP auth</span></div>
                     </article>
                 </div>
 
                 <div class="sub-head reveal">Earlier builds</div>
                 <ol class="builds">
-                    <li class="build reveal" data-img="/assets/images/MRUFresh/login_page.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/MRUFresh/login_page.png">
                         <span class="no">01</span>
                         <h4>MRU Freshers</h4>
                         <p>Fresher registration with emailed event passes generated in the background by Celery, and QR-code check-in at the door.</p>
                         <div class="stack"><span>Django</span><span>Celery</span><span>QR</span></div>
                         <img class="build-thumb" src="/assets/images/MRUFresh/login_page.png" alt="MRU Freshers login screen" loading="lazy">
                     </li>
-                    <li class="build reveal" data-img="/assets/images/Vaccine_tracker/vaccine_tracker_ss.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/Vaccine_tracker/vaccine_tracker_ss.png">
                         <span class="no">02</span>
                         <h4>Vaccine Tracker</h4>
                         <p>Polls the CoWIN API and emails alerts when free or paid vaccine slots open up nearby.</p>
                         <div class="stack"><span>Django</span><span>CoWIN API</span><span>Email</span></div>
                         <img class="build-thumb" src="/assets/images/Vaccine_tracker/vaccine_tracker_ss.png" alt="Vaccine Tracker slot alert email" loading="lazy">
                     </li>
-                    <li class="build reveal" data-img="/assets/images/content_aggregator/1.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/content_aggregator/1.png">
                         <span class="no">03</span>
                         <h4>Content Aggregator <a href="https://github.com/amarjeet2003/content-aggregator" target="_blank" rel="noopener" aria-label="Content Aggregator on GitHub" class="gh"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></h4>
                         <p>Pulls the latest Real Python podcast episodes on a schedule with django-apscheduler, with unit tests.</p>
                         <div class="stack"><span>Django</span><span>APScheduler</span><span>Tests</span></div>
                         <img class="build-thumb" src="/assets/images/content_aggregator/1.png" alt="Content Aggregator podcast feed" loading="lazy">
                     </li>
-                    <li class="build reveal" data-img="/assets/images/real-time_chat/dj-chat.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/real-time_chat/dj-chat.png">
                         <span class="no">04</span>
                         <h4>Real-Time Chat <a href="https://github.com/amarjeet2003/realtime-chatapp" target="_blank" rel="noopener" aria-label="Real-Time Chat on GitHub" class="gh"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></h4>
                         <p>Create chat rooms and talk in real time, built with Django and AJAX.</p>
@@ -704,19 +658,18 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">05</span>
                     <div>
-                        <p class="kicker" data-scramble>About</p>
-                        <h2 class="sec-title">The hard parts are the <em class="s">fun</em> parts.</h2>
+                        <h2 class="sec-title">The hard parts are the fun parts.</h2>
                     </div>
                 </header>
                 <div class="about-grid">
                     <div class="panel readme reveal">
                         <div class="panel-head"><span><b>README.md</b></span><span>~/amarjeet</span></div>
                         <div class="readme-body">
-                            <p class="pull">Concurrency, throughput, fault tolerance — and making it all observable.</p>
-                            <p>I'm a software engineer at <b>iOL</b>, where I designed and built the systems behind a hotel-distribution analytics platform from the ground up: <b>Go microservices</b> that match rooms across hundreds of suppliers, <b>event-driven pipelines</b> on Azure Service Bus and GCP Pub/Sub, and <b>iOL Pulse</b>, with Go APIs and Airflow ETL feeding PostgreSQL-backed dashboards.</p>
+                            <p class="pull">Concurrency, throughput, fault tolerance, and making all of it observable.</p>
+                            <p>I’m a software engineer at <b>iOL</b>, where I designed and built the systems behind a hotel-distribution analytics platform from the ground up: <b>Go microservices</b> that match rooms across hundreds of suppliers, <b>event-driven pipelines</b> on Azure Service Bus and GCP Pub/Sub, and <b>iOL Pulse</b>, with Go APIs and Airflow ETL feeding PostgreSQL-backed dashboards.</p>
                             <p>In 2026 I led their move from Azure to <b>GCP</b>: Cloud Run, <b>GKE</b>, Cloud SQL, Bigtable, Pub/Sub and BigQuery. I also built the <b>Prometheus, Grafana and Elasticsearch</b> observability that shows what they are doing in production.</p>
                             <p>I care about systems that are <b>idempotent, recoverable and easy to reason about</b>: dead-letter queues over silent drops, advisory locks over hoping two jobs never overlap, and a trace for every slow request.</p>
-                            <p>I work <b>AI-first</b>: Claude Code and Cursor are part of my daily workflow, and I've shipped AI to production, from Gemini-embedding room matching to LLMs that turn messy supplier text into structured data.</p>
+                            <p>I work <b>AI-first</b>: Claude Code and Cursor are part of my daily workflow, and I’ve shipped AI to production, from Gemini-embedding room matching to LLMs that turn messy supplier text into structured data.</p>
                             <div class="tags">
                                 <span>distributed-systems</span><span>event-driven</span><span>data-platforms</span><span>cloud-migration</span><span>kubernetes</span><span>observability</span><span>ai-in-production</span>
                             </div>
@@ -725,63 +678,52 @@
                     <aside class="panel spec reveal d2" aria-label="Quick facts">
                         <div class="panel-head"><span><b>spec sheet</b></span><span>AS-2026</span></div>
                         <dl>
-                            <div class="row"><dt>Role</dt><dd>Software Engineer<small>Illusions Online Tech (iOL) · Oct 2024 — now</small></dd></div>
-                            <div class="row"><dt>Focus</dt><dd>Backend · Data platforms · Cloud<small>Go, Python, PostgreSQL, GCP, Kubernetes</small></dd></div>
-                            <div class="row"><dt>Education</dt><dd>B.Tech, Computer Science<small>Manav Rachna University · 2021 — 2025 · CGPA 8.92</small></dd></div>
+                            <div class="row"><dt>Role</dt><dd>Software Engineer<small>Illusions Online Tech (iOL), Oct 2024 to now</small></dd></div>
+                            <div class="row"><dt>Focus</dt><dd>Backend, data platforms, cloud<small>Go, Python, PostgreSQL, GCP, Kubernetes</small></dd></div>
+                            <div class="row"><dt>Education</dt><dd>B.Tech, Computer Science<small>Manav Rachna University, 2021 to 2025, CGPA 8.92</small></dd></div>
                             <div class="row"><dt>Published</dt><dd>IEEE Conference, Nov 2024<small>“UniVerse: A Comprehensive Solution to College Event Management”</small></dd></div>
-                            <div class="row"><dt>Certified</dt><dd>AWS Academy Graduate<small>Cloud Architecting · Cloud Computing 101</small></dd></div>
+                            <div class="row"><dt>Certified</dt><dd>AWS Academy Graduate<small>Cloud Architecting, Cloud Computing 101</small></dd></div>
                             <div class="row"><dt>Based in</dt><dd>Gurgaon, Haryana, India</dd></div>
                         </dl>
                     </aside>
                 </div>
-            </div>
-        </section>
 
-        <!-- ================= CONTACT ================= -->
-        <section id="contact">
-            <div class="container">
-                <div class="contact reveal">
-                    <div class="orbit" aria-hidden="true"></div>
-                    <p class="kicker" data-scramble>06 · Contact</p>
-                    <h2>Have a system that needs to <em class="s">scale?</em></h2>
-                    <p>I'm open to backend, platform and data engineering roles. Send a note — I usually reply within a day.</p>
+                <div class="contact reveal" id="contact">
+                    <h2>Have a system that needs to scale?</h2>
+                    <p>I’m open to backend, platform and data engineering roles, and I usually reply within a day.</p>
+                    <button type="button" class="mail-copy" data-copy="amarjeetsingh4333@gmail.com" aria-label="Copy my email address">
+                        <span class="mail-addr">amarjeetsingh4333@<wbr>gmail.com</span>
+                        <span class="mail-k" aria-hidden="true">Copy</span>
+                    </button>
                     <div class="contact-actions">
-                        <a href="mailto:amarjeetsingh4333@gmail.com" class="btn btn-solid" data-magnetic>Email me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <button type="button" class="btn btn-ghost" data-copy="amarjeetsingh4333@gmail.com" data-magnetic>Copy email</button>
-                        <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><svg aria-hidden="true"><use href="#i-in"/></svg> LinkedIn</a>
-                        <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><svg aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a>
+                        <a href="mailto:amarjeetsingh4333@gmail.com" class="btn btn-solid">Email me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                        <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-in"/></svg> LinkedIn</a>
+                        <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a>
                     </div>
-                    <p class="mail">→ amarjeetsingh4333@gmail.com <span class="hide-sm">· or open the terminal (<kbd>~</kbd>) and type <code>sudo hire amarjeet</code></span></p>
+                    <p class="mail hide-sm">Or open the terminal with <kbd>~</kbd> and type <code>sudo hire amarjeet</code>.</p>
                 </div>
             </div>
         </section>
+
     </main>
 
     <footer>
-        <div class="footmark" id="footmark" aria-hidden="true">amarjeet<em>.singh</em></div>
         <div class="container">
             <div class="foot">
-                <span>© <span id="year">2026</span> Amarjeet Singh · Hand-built with Vite, Three.js &amp; GSAP. No framework.</span>
-                <span class="foot-links">
-                    <button type="button" id="footTerm">Terminal ~</button>
-                    <button type="button" id="footPalette">Search ⌘K</button>
+                <p>&copy; <span id="year">2026</span> Amarjeet Singh. Built by hand with Vite, Three.js and GSAP.</p>
+                <nav class="foot-links" aria-label="Footer">
+                    <button type="button" id="footTerm">Terminal <kbd>~</kbd></button>
+                    <button type="button" id="footPalette">Search <kbd class="pk">&#8984;K</kbd></button>
                     <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener">GitHub</a>
                     <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="#top">Back to top ↑</a>
-                </span>
+                    <a href="#top">Back to top</a>
+                </nav>
             </div>
         </div>
     </footer>
 
     <!-- ================= OVERLAYS ================= -->
-    <div class="hud" id="hud" aria-hidden="true">
-        <span>trace <b>4bf92f3a</b></span>
-        <span class="hud-span" id="hudSpan">supplier.ingest</span>
-        <span class="hud-bar"><i id="hudBar"></i></span>
-        <span id="hudStep">01/06</span>
-    </div>
-
-    <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+    <div class="preview" id="preview" aria-hidden="true"></div>
 
     <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
         <div class="palette-box">
@@ -796,7 +738,7 @@
     </div>
 
     <div class="term" id="term" role="dialog" aria-label="Terminal" aria-hidden="true">
-        <div class="term-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>amarjeet@portfolio: ~ — as-sh</span><button type="button" id="termClose" aria-label="Close terminal">esc</button></div>
+        <div class="term-head"><span>amarjeet@portfolio: ~ (as-sh)</span><button type="button" id="termClose" aria-label="Close terminal">esc</button></div>
         <div class="term-out" id="termOut" aria-live="polite" data-lenis-prevent></div>
         <form class="term-in" id="termForm" autocomplete="off"><label for="termInput" class="ps1">amarjeet@portfolio:~$</label><input id="termInput" type="text" spellcheck="false" autocapitalize="off" autocorrect="off"></form>
     </div>

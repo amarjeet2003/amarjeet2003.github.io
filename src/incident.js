@@ -33,7 +33,7 @@ export function initIncident() {
     const status = () => {
         const n = Object.values(on).filter(Boolean).length;
         sev.className = 'sev' + (n === 3 ? ' ok' : n ? ' warn' : '');
-        sev.textContent = n === 3 ? 'resolved' : n ? `sev-2 · mitigating ${n}/3` : 'sev-2 · open';
+        sev.textContent = n === 3 ? 'resolved' : n ? `sev-2, mitigating ${n}/3` : 'sev-2 open';
         if (n === 3) {
             root.classList.remove('resolved'); void root.offsetWidth; root.classList.add('resolved');
             setTimeout(() => log('✓ incident resolved within a day · 5xx 1.4% → ~0 · cache reads ~50 ms → under 5 ms', 'ok'), 900);
