@@ -1,7 +1,8 @@
 // Shared namespace, helpers and event bus used by every module.
 
 export const AS = {
-    reduce: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    // ?reduce forces the reduced-motion path on the dev server, for checking it without OS settings
+    reduce: matchMedia('(prefers-reduced-motion: reduce)').matches || (import.meta.env.DEV && /[?&]reduce\b/.test(location.search)),
     fine: matchMedia('(hover: hover) and (pointer: fine)').matches,
     c: {},
     lenis: null,

@@ -1,5 +1,6 @@
 // Stop 02: embedding similarity, penalty rules and a draggable match threshold.
 import { AS, $, $$, esc } from './as.js';
+import { spring, jump } from './spring.js';
 
 const DATA = [
     [
@@ -42,7 +43,7 @@ export function initMatcher() {
             if (hit) n++;
             row.classList.toggle('hit', hit);
             $('.m-verdict', row).textContent = hit ? 'match' : 'no match';
-            $('.m-th', row).style.left = pct(t) + '%';
+            $('.m-th', row).style.setProperty('--x', (pct(t) / 100).toFixed(4));
         });
         count.textContent = `${n} of ${DATA[q].length} match`;
     };
@@ -57,14 +58,15 @@ export function initMatcher() {
                 <span class="m-meta"><span>cos <b>${r.cos.toFixed(2)}</b> ${r.pen ? `<span class="pen">− ${r.pen.toFixed(2)} ${esc(r.why)}</span>` : '<span class="pen none">no penalty</span>'}</span><span>score <b>${r.score.toFixed(2)}</b></span></span>
             </li>`).join('');
         const apply = () => $$('.m-row', list).forEach((row, i) => {
-            const r = rows[i];
-            $('.m-cos', row).style.width = pct(r.cos) + '%';
-            const pen = $('.m-pen', row);
-            pen.style.left = pct(r.score) + '%';
-            pen.style.width = pct(r.cos) - pct(r.score) + '%';
+            const r = rows[i], cos = $('.m-cos', row), pen = $('.m-pen', row);
+            // the cosine bar grows first; the penalty then bites back from its end
+            setTimeout(() => spring(cos, '--p', pct(r.cos) / 100, { response: 0.6 }), i * 60);
+            setTimeout(() => { spring(pen, '--b', pct(r.cos) / 100, { response: 0.6 }); spring(pen, '--a', pct(r.score) / 100, { response: 0.7 }); }, i * 60 + 220);
         });
+        const reset = () => $$('.m-row', list).forEach((row) => { jump($('.m-cos', row), '--p', 0); jump($('.m-pen', row), '--a', 0); jump($('.m-pen', row), '--b', 0); });
         verdicts();
-        if (animate && !AS.reduce) requestAnimationFrame(() => requestAnimationFrame(apply));
+        reset();
+        if (animate && !AS.reduce) requestAnimationFrame(apply);
         else apply();
     };
 

@@ -3,7 +3,7 @@ import { initCore } from './core.js';
 import { initMotion } from './motion.js';
 import { initPalette } from './palette.js';
 import { initTerm } from './term.js';
-import { initSysmap } from './sysmap.js';
+import { initTrace } from './trace.js';
 import { initStory } from './story.js';
 import { initQueue } from './queue.js';
 import { initMatcher } from './matcher.js';
@@ -19,21 +19,35 @@ safe('core', initCore);
 safe('motion', initMotion);
 safe('palette', initPalette);
 safe('term', initTerm);
-safe('sysmap', initSysmap);
+safe('trace', initTrace);
 safe('story', initStory);
-safe('queue', initQueue);
-safe('matcher', initMatcher);
-safe('cluster', initCluster);
-safe('incident', initIncident);
-safe('migration', initMigration);
-safe('races', initRaces);
+safe('cluster', initCluster);   // eager: the terminal and palette talk to it
+
+// The other playgrounds start when their chapter is about to scroll into view.
+const lazy = (id, name, fn) => {
+    const el = document.getElementById(id);
+    if (!el || !('IntersectionObserver' in window)) { safe(name, fn); return; }
+    const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        safe(name, fn);
+    }, { rootMargin: '600px 0px' });
+    io.observe(el);
+};
+lazy('ingest', 'queue', initQueue);
+lazy('match', 'matcher', initMatcher);
+lazy('observe', 'incident', initIncident);
+lazy('migrate', 'migration', initMigration);
+lazy('analyze', 'races', initRaces);
 safe('gitlog', initGitlog);
 safe('stack', initStack);
 
 // WebGL hero loads as its own chunk so the page is interactive first.
 const gl = document.getElementById('heroGl');
 if (gl) {
-    const load = () => import('./hero-gl.js').then((m) => m.initHeroGL(gl)).catch((e) => console.error('[hero-gl]', e));
+    const load = () => import('./hero-gl.js')
+        .then((m) => { const r = m.initHeroGL(gl, AS.trace); if (r) AS.trace.attach(r); })
+        .catch((e) => console.error('[hero-gl]', e));
     'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 800 }) : setTimeout(load, 200);
 }
 

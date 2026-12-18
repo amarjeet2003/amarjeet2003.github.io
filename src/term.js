@@ -145,7 +145,7 @@ Builds distributed backend systems in Go and Python: ~5K RPS room mapping on GKE
         ping: (a) => `PING ${esc(a[0] || 'amarjeet')}: 64 bytes, time=4.6 ms <span class="m">(post-launch-day cache read)</span>`,
         echo: (a) => esc(a.join(' ')),
         resume: () => { window.open(RESUME, '_blank', 'noopener'); return '<span class="m">opening résumé…</span>'; },
-        email: () => { AS.copy(EMAIL, 'Email copied · ' + EMAIL); return `<span class="c">${EMAIL}</span> <span class="m">(copied)</span>`; },
+        email: () => { AS.copy(EMAIL, 'Email copied'); return `<span class="c">${EMAIL}</span> <span class="m">(copied)</span>`; },
         github: () => { window.open('https://github.com/amarjeet2003', '_blank', 'noopener'); return '<span class="m">opening github…</span>'; },
         linkedin: () => { window.open('https://www.linkedin.com/in/amarjeet2003/', '_blank', 'noopener'); return '<span class="m">opening linkedin…</span>'; },
         sudo: (a) => {

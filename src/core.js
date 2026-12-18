@@ -24,18 +24,21 @@ function clock() {
 
 /* ---------------- nav ---------------- */
 function nav() {
-    const navEl = $('#nav'), bar = $('#progressBar'), links = $('#navLinks'), burger = $('#burger');
-    const onScroll = () => {
-        const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-        navEl.classList.toggle('scrolled', y > 8);
-        if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    };
+    const navEl = $('#nav'), links = $('#navLinks'), burger = $('#burger');
+    const onScroll = () => navEl.classList.toggle('scrolled', scrollY > 8);
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
     burger?.addEventListener('click', () => {
         const open = links.classList.toggle('open');
         burger.setAttribute('aria-expanded', open);
+    });
+    // Esc closes the phone menu and hands focus back to the button that opened it
+    addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !links?.classList.contains('open')) return;
+        links.classList.remove('open');
+        burger?.setAttribute('aria-expanded', 'false');
+        burger?.focus();
     });
 
     // in-page anchors go through Lenis when it is running
@@ -64,7 +67,7 @@ function nav() {
     }
 
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-    if (!isMac) { const k = $('#paletteKbd'); if (k) k.textContent = 'Ctrl K'; }
+    if (!isMac) $$('#paletteKbd, .pk').forEach((k) => { k.textContent = 'Ctrl K'; });
     const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 }
 
@@ -72,7 +75,7 @@ function nav() {
 function cards() {
     const pv = $('#preview');
     if (pv && AS.fine && !AS.reduce) {
-        const img = $('img', pv);
+        const img = $('img', pv) || pv.appendChild(Object.assign(document.createElement('img'), { alt: '' }));
         let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
         // critically damped follow, no wobble
         const loop = () => {
@@ -94,7 +97,14 @@ function cards() {
 
     document.addEventListener('click', (e) => {
         const b = e.target.closest('[data-copy]');
-        if (b) AS.copy(b.dataset.copy, 'Email copied: ' + b.dataset.copy);
+        if (!b) return;
+        AS.copy(b.dataset.copy, 'Email copied');
+        const k = $('.mail-k', b);
+        if (!k) return;
+        b.classList.add('copied');
+        k.textContent = 'Copied';
+        clearTimeout(b._t);
+        b._t = setTimeout(() => { b.classList.remove('copied'); k.textContent = 'Copy'; }, 1800);
     });
 
     const fill = (r) => r.style.setProperty('--fill', clamp((r.value - r.min) / (r.max - r.min), 0, 1) * 100 + '%');

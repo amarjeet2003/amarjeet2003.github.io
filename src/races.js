@@ -22,7 +22,7 @@ export function initRaces() {
             const lanes = { before: $('.lane.before', race), after: $('.lane.after', race) };
             race.classList.remove('done');
             lanes.after.classList.remove('fin');
-            Object.entries(lanes).forEach(([k, l]) => { $('.bar', l).style.width = '0%'; $('.t', l).textContent = label(race, k, 0); });
+            Object.entries(lanes).forEach(([k, l]) => { $('.bar', l).style.setProperty('--p', 0); $('.t', l).textContent = label(race, k, 0); });
             const durs = { before: DUR, after: DUR * (after / before) };
             const vals = { before, after };
             const start = performance.now() + i * 160;
@@ -32,7 +32,7 @@ export function initRaces() {
                 ['before', 'after'].forEach((k) => {
                     const l = lanes[k], p = AS.reduce ? 1 : Math.max(0, Math.min(1, (t - start) / durs[k]));
                     if (p < 1) all = false;
-                    $('.bar', l).style.width = p * 100 + '%';
+                    $('.bar', l).style.setProperty('--p', p.toFixed(4));
                     $('.t', l).textContent = label(race, k, vals[k] * p, p >= 1);
                     if (k === 'after' && p >= 1) l.classList.add('fin');
                 });

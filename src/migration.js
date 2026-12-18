@@ -1,13 +1,14 @@
 // Stop 05: the staged Azure → GCP cutover, step by step, with a rollback at every step.
 import { AS, $, $$ } from './as.js';
+import { spring } from './spring.js';
 
 const ROWS = ['compute', 'db', 'cache', 'queue', 'storage', 'jobs'];
 const NOTES = [
     '<b>Before.</b> Five services on Azure App Service with Postgres, Redis, Service Bus and Blob. The GCP side is already built and idle: same binaries, different config.',
-    '<b>Step 1 · Database.</b> Database Migration Service replicates ~680 GB of Postgres into Cloud SQL over private IP while Azure keeps serving.',
-    '<b>Step 2 · Traffic.</b> DNS weights shift 10 → 35 → 70 → 100% to Cloud Run and GKE, checked on Grafana at every step. Cache, queue and storage flip by config.',
-    '<b>Step 3 · Jobs.</b> Airflow moves last. A Postgres advisory lock means no DAG can run on both clouds at once: Azure releases it, GCP acquires it.',
-    '<b>Step 4 · Decommission.</b> Azure torn down in Dec 2026. Zero code changes to switch clouds, only config.',
+    '<b>Step 1, database.</b> Database Migration Service replicates ~680 GB of Postgres into Cloud SQL over private IP while Azure keeps serving.',
+    '<b>Step 2, traffic.</b> DNS weights shift 10 → 35 → 70 → 100% to Cloud Run and GKE, checked on Grafana at every step. Cache, queue and storage flip by config.',
+    '<b>Step 3, jobs.</b> Airflow moves last. A Postgres advisory lock means no DAG can run on both clouds at once: Azure releases it, GCP acquires it.',
+    '<b>Step 4, decommission.</b> Azure torn down in Dec 2026. Zero code changes to switch clouds, only config.',
 ];
 
 const cfg = (gcp) => gcp
@@ -30,10 +31,10 @@ export function initMigration() {
     const cancel = () => { token++; timers.splice(0).forEach(clearTimeout); busy = false; };
 
     const traffic = (g) => {
-        az.style.width = 100 - g + '%'; gc.style.width = g + '%';
-        pctEl.textContent = `${100 - g}% azure · ${g}% gcp`;
+        spring(gc, '--p', g / 100, { response: 0.5 });
+        pctEl.textContent = `${100 - g}% azure, ${g}% gcp`;
     };
-    const db = (gb) => { dbProg.style.width = (gb / 680) * 100 + '%'; dbTxt.textContent = `${Math.round(gb)} / 680 GB`; };
+    const db = (gb) => { spring(dbProg, '--p', gb / 680, { response: 0.3 }); dbTxt.textContent = `${Math.round(gb)} / 680 GB`; };
 
     // the resting state of each step
     const paint = (s) => {
@@ -48,14 +49,14 @@ export function initMigration() {
         if (s >= 1 && s < 4) rows.db.link.classList.add('flow');
         traffic(s >= 2 ? 100 : 0);
         db(s >= 1 ? 680 : 0);
-        dbTxt.textContent = s >= 1 ? (s >= 4 ? '680 GB · primary' : '680 GB · in sync') : '0 / 680 GB';
+        dbTxt.textContent = s >= 1 ? (s >= 4 ? '680 GB, primary' : '680 GB in sync') : '0 / 680 GB';
         lockTxt.textContent = s >= 3 ? 'lock held by gcp' : 'lock held by azure';
         cfgEl.innerHTML = cfg(s >= 2);
         stepEl.textContent = `step ${s}/4`;
         dots.forEach((d, i) => d.classList.toggle('done', i < s));
         note.innerHTML = NOTES[s];
         next.disabled = s >= 4; back.disabled = s <= 0;
-        next.textContent = s >= 4 ? 'Done ✓' : 'Next step →';
+        next.textContent = s >= 4 ? 'Done' : 'Next step';
     };
 
     // animated transitions into a step

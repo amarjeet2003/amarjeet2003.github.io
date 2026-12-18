@@ -19,6 +19,16 @@ export const E = {
     scroll: 'none',
 };
 
+// The same curves as cubic-bezier strings, for WAAPI and inline transitions.
+export const CURVE = {
+    out: 'cubic-bezier(0, 0, .2, 1)',
+    state: 'cubic-bezier(.33, 1, .68, 1)',
+    enter: 'cubic-bezier(.16, 1, .3, 1)',
+    exit: 'cubic-bezier(.4, 0, 1, 1)',
+    drill: 'cubic-bezier(.65, 0, .35, 1)',
+    back: 'cubic-bezier(.4, 0, .6, 1)',
+};
+
 export const RISE = 12;       // px an entering element travels
 export const SCRUB = 0.6;     // scroll-linked smoothing
 export const STAGGER = 0.04;  // between words or rows

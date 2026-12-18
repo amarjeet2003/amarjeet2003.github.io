@@ -21,7 +21,7 @@ function smooth() {
 // The one reveal: heading lines rise out of a mask as they scroll in.
 function headlines() {
     const run = () => {
-        $$('.sec-title, .contact h2, .chapter h3').forEach((el) => {
+        $$('.sec-title, .contact h2, .chapter h3, .prj h3').forEach((el) => {
             SplitText.create(el, {
                 type: 'lines',
                 mask: 'lines',
@@ -44,13 +44,30 @@ function heroOut() {
     // only animate opacity on elements that are not .reveal targets, or the tween captures their hidden start state
     gsap.to('.hero > .container', { opacity: 0.2, ease: E.scroll, scrollTrigger: st });
     gsap.to('.hero-copy', { yPercent: -10, ease: E.scroll, scrollTrigger: st });
-    gsap.to('.sysmap', { y: -40, ease: E.scroll, scrollTrigger: st });
+    gsap.to('.trace', { y: -40, ease: E.scroll, scrollTrigger: st });
 }
 
-function stops() {
-    $$('.chapter .metrics div').forEach((el, i) => {
-        gsap.from(el, { y: RISE, opacity: 0, duration: T.enter, ease: E.enter, delay: (i % 3) * STAGGER, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+// Each chapter arrives in order: its span chip, the points, the figures, then the
+// playground rises into place as if it were being racked.
+function chapters() {
+    $$('.chapter').forEach((ch) => {
+        const st = (el, start = 'top 85%') => ({ trigger: el, start, once: true });
+        const chip = $('.ch-kicker b', ch);
+        if (chip) gsap.from(chip, { scale: 0.6, opacity: 0, duration: T.reveal, ease: 'back.out(1.6)', transformOrigin: '0% 50%', scrollTrigger: st(chip, 'top 90%') });
+        const pts = $$('.points li', ch);
+        if (pts.length) gsap.from(pts, { x: -RISE * 1.5, opacity: 0, duration: T.reveal, ease: E.enter, stagger: 0.07, scrollTrigger: st(pts[0], 'top 90%') });
+        const figs = $$('.metrics div', ch);
+        if (figs.length) gsap.from(figs, { y: RISE * 1.5, opacity: 0, duration: T.reveal, ease: E.enter, stagger: 0.08, scrollTrigger: st(figs[0], 'top 92%') });
+        const play = $('.play', ch);
+        if (play) gsap.from(play, { y: 64, scale: 0.96, opacity: 0, duration: 1, ease: 'expo.out', transformOrigin: '50% 0%', scrollTrigger: st(play, 'top 92%') });
+        const hint = $('.play-hint', ch);
+        if (hint) gsap.from(hint, { y: RISE, opacity: 0, duration: T.reveal, ease: E.enter, scrollTrigger: st(hint, 'top 92%') });
     });
+    const end = $('.story-end');
+    if (end) {
+        const ok = $('.ok', end);
+        if (ok) gsap.from(ok, { scale: 0.4, opacity: 0, duration: 0.7, ease: 'back.out(2.2)', scrollTrigger: { trigger: end, start: 'top 85%', once: true } });
+    }
 }
 
 export function initMotion() {
@@ -58,6 +75,6 @@ export function initMotion() {
     smooth();
     headlines();
     heroOut();
-    stops();
+    chapters();
     addEventListener('load', () => ScrollTrigger.refresh());
 }
