@@ -25,7 +25,6 @@ function items() {
         { g: 'Actions', ic: '↻', t: 'Replay the Azure → GCP cutover', k: 'migration', hint: 'stop 05', run: () => { AS.go('migrate'); setTimeout(() => AS.mig?.replay(), 800); } },
         { g: 'Actions', ic: '⏱', t: 'Race before / after again', k: 'performance faster', hint: 'stop 06', run: () => { AS.go('analyze'); setTimeout(() => AS.races?.(), 800); } },
         { g: 'Actions', ic: '>_', t: 'Open terminal', k: 'shell console cli', hint: '~', run: () => AS.term?.open() },
-        { g: 'Actions', ic: '◐', t: 'Toggle light / dark', k: 'theme mode', run: () => AS.toggleTheme($('#themeBtn')) },
         { g: 'Actions', ic: '@', t: 'Copy email address', k: 'contact', run: () => AS.copy(EMAIL, 'Email copied · ' + EMAIL) },
         { g: 'Links', ic: '↗', t: 'Résumé (PDF)', k: 'cv resume', run: () => open(RESUME) },
         { g: 'Links', ic: '↗', t: 'GitHub', k: 'code repos', run: () => open('https://github.com/amarjeet2003') },

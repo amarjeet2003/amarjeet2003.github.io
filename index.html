@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -7,7 +7,7 @@
     <title>Amarjeet Singh — Software Engineer</title>
     <meta name="description"
         content="Amarjeet Singh — Software Engineer building distributed backend systems in Go and Python on GCP and Azure: AI-powered room mapping serving ~5K RPS on GKE, event pipelines at ~1M events/day, Airflow data platforms, and a 5-service Azure → GCP migration.">
-    <meta name="theme-color" content="#0A0B0D">
+    <meta name="theme-color" content="#05070C">
     <meta property="og:title" content="Amarjeet Singh — Software Engineer">
     <meta property="og:description"
         content="Follow one request through the systems I built: ~5K RPS room mapping on GKE, ~1M events/day pipelines, an Azure → GCP migration. Then break them in the live playgrounds.">
@@ -19,19 +19,7 @@
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 
 
-    <script>
-        (function () {
-            var d = document.documentElement, t = null, seen = null;
-            d.className += ' js';
-            try { t = localStorage.getItem('theme'); } catch (e) { }
-            if (t === 'paper') t = 'light';
-            if (t !== 'light') t = 'dark';
-            d.setAttribute('data-theme', t);
-            var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-            try { seen = sessionStorage.getItem('booted'); } catch (e) { }
-            if (!rm && !seen) d.className += ' boot-on';
-        })();
-    </script>
+    <script>document.documentElement.className += ' js';</script>
     <link rel="stylesheet" href="/src/styles.css">
 </head>
 
@@ -47,24 +35,21 @@
 
     <a class="skip" href="#main">Skip to content</a>
 
-    <div class="boot" id="boot" aria-hidden="true"><pre id="bootLog"></pre><span class="boot-skip">click or press any key to skip</span></div>
-    <div class="spot" aria-hidden="true"></div>
-    <div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div></div>
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
     <!-- ================= NAV ================= -->
     <header class="nav" id="nav">
         <div class="container nav-inner">
-            <a href="#top" class="brand" aria-label="Amarjeet Singh — home" data-magnetic>
+            <a href="#top" class="brand" aria-label="Amarjeet Singh — home">
                 <span class="mark">AS</span><span class="brand-name">amarjeet<span class="dim">.singh</span></span>
             </a>
             <nav class="nav-links" id="navLinks" aria-label="Primary">
-                <a href="#systems"><i>01</i>Systems</a>
-                <a href="#experience"><i>02</i>Experience</a>
-                <a href="#stack"><i>03</i>Stack</a>
-                <a href="#projects"><i>04</i>Projects</a>
-                <a href="#about"><i>05</i>About</a>
-                <a href="#contact"><i>06</i>Contact</a>
+                <a href="#systems">Systems</a>
+                <a href="#experience">Experience</a>
+                <a href="#stack">Stack</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
             </nav>
             <div class="nav-actions">
                 <button type="button" class="kbd-btn" id="paletteBtn" aria-label="Open command palette">
@@ -74,11 +59,7 @@
                 <button type="button" class="icon-btn" id="termBtn" aria-label="Open terminal" title="Terminal (~)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4M12 17h7"/></svg>
                 </button>
-                <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
-                    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-                    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
-                </button>
-                <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-solid btn-sm nav-resume" data-magnetic>Résumé ↗</a>
+                <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-solid btn-sm nav-resume">Résumé ↗</a>
                 <button type="button" class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
                 </button>
@@ -105,7 +86,7 @@
                         <h1 class="hero-title" aria-label="I build backend systems that hold up under load.">
                             <span class="ln"><span>I build backend</span></span>
                             <span class="ln"><span>systems that</span></span>
-                            <span class="ln"><span><em class="s load" id="underLoad">hold up under load.</em></span></span>
+                            <span class="ln"><span>hold up under load.</span></span>
                         </h1>
                         <p class="lede reveal d1">
                             Distributed systems in <b>Go</b> and <b>Python</b> on <b>GCP</b> and <b>Azure</b>. I designed,
@@ -114,25 +95,15 @@
                             onto <b>Cloud Run</b>, <b>GKE</b> and <b>Bigtable</b>.
                         </p>
                         <div class="hero-cta reveal d2">
-                            <a href="#systems" class="btn btn-solid" data-magnetic>Follow a request <svg aria-hidden="true"><use href="#i-down"/></svg></a>
-                            <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>Résumé <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+                            <a href="#systems" class="btn btn-solid">Follow a request <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                            <a href="/AmarjeetS_SWE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Résumé <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
                             <div class="socials">
-                                <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
-                                <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><svg aria-hidden="true"><use href="#i-in"/></svg></a>
-                                <a href="mailto:amarjeetsingh4333@gmail.com" aria-label="Email" data-magnetic><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+                                <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+                                <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+                                <a href="mailto:amarjeetsingh4333@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
                             </div>
                         </div>
 
-                        <div class="served reveal d3">
-                            <span class="served-n" id="served">0</span>
-                            <span class="served-l">requests served by room-mapping since you opened this page <em>(estimated at ~5K RPS)</em></span>
-                        </div>
-                        <div class="kpis reveal d3">
-                            <div class="kpi"><div class="n">~<span class="count" data-to="400">0</span><small>M</small></div><div class="l">Requests / day</div></div>
-                            <div class="kpi"><div class="n">~<span class="count" data-to="1">0</span><small>M</small></div><div class="l">Events / day</div></div>
-                            <div class="kpi"><div class="n"><span class="count" data-to="5">0</span></div><div class="l">Services → GCP</div></div>
-                            <div class="kpi"><div class="n"><span class="count" data-to="4.5" data-dec="1">0</span><small>×</small></div><div class="l">Faster queries</div></div>
-                        </div>
                     </div>
 
                     <div class="hero-visual reveal d2">
@@ -152,18 +123,7 @@
                     </div>
                 </div>
             </div>
-            <div class="scroll-cue" aria-hidden="true"><span>scroll</span><i></i></div>
         </section>
-
-        <!-- ================= TICKER ================= -->
-        <div class="band" aria-hidden="true">
-            <div class="band-skew" id="bandSkew"><div class="band-track" id="band">
-                <span>~5K requests / sec on GKE</span><span>~400M requests / day</span><span>p99 ≤10 ms</span><span>~1M events / day</span>
-                <span>15.6M rooms · 416K hotels</span><span>300+ supplier sources</span><span>4.5× faster dashboards</span>
-                <span>5 services migrated Azure → GCP</span><span>~680 GB Postgres → Cloud SQL</span><span>Prometheus · Grafana · Kibana</span>
-                <span>17 Airflow ETL pipelines</span><span>2M+ booking records</span><span>IEEE published</span>
-            </div></div>
-        </div>
 
         <!-- ================= SYSTEMS / STORY ================= -->
         <section id="systems" class="story">
@@ -171,8 +131,8 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">01</span>
                     <div>
-                        <p class="kicker" data-scramble>Systems · built from the ground up · in production at iOL</p>
-                        <h2 class="sec-title">Follow one room from a supplier feed <em class="s">to a booking.</em></h2>
+                        <p class="kicker">Systems I built from the ground up, in production at iOL</p>
+                        <h2 class="sec-title">Follow one room from a supplier feed to a booking.</h2>
                         <p class="sec-sub">Six stops, six systems I designed and own. Every stop has something you can poke at. The simulations are illustrative; the numbers beside them are real.</p>
                     </div>
                 </header>
@@ -185,7 +145,7 @@
                         <div class="stop" aria-hidden="true"><span>01</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 01 · Ingest</p>
+                                <p class="ch-kicker">Stop 1: ingest</p>
                                 <h3>Supplier ingestion &amp; event pipeline</h3>
                                 <p class="problem">Keep millions of rooms fresh from 7 supplier APIs without dropping a message.</p>
                             </div>
@@ -228,7 +188,7 @@
                         <div class="stop" aria-hidden="true"><span>02</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 02 · Match</p>
+                                <p class="ch-kicker">Stop 2: match</p>
                                 <h3>AI room-mapping platform</h3>
                                 <p class="problem">The same physical room, described 300 different ways. Match it fast enough to sit in the booking path.</p>
                             </div>
@@ -261,7 +221,7 @@
                                     <ol class="m-list" id="mList" aria-live="polite"></ol>
                                     <div class="m-thresh">
                                         <label for="mTh">Match threshold</label>
-                                        <input type="range" id="mTh" min="0.70" max="0.95" step="0.01" value="0.82" data-cursor="drag">
+                                        <input type="range" id="mTh" min="0.70" max="0.95" step="0.01" value="0.82">
                                         <b id="mThVal">0.82</b>
                                     </div>
                                 </div>
@@ -274,7 +234,7 @@
                         <div class="stop" aria-hidden="true"><span>03</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 03 · Serve</p>
+                                <p class="ch-kicker">Stop 3: serve</p>
                                 <h3>Room-mapping on GKE</h3>
                                 <p class="problem">Take live booking-search traffic, about 5K requests a second, from day one without timing out the caller.</p>
                             </div>
@@ -304,7 +264,7 @@
                                         </div>
                                         <div class="cl-ctrl">
                                             <label for="rps"><span>Incoming traffic</span><span><b id="rpsVal">1,200</b> req/s</span></label>
-                                            <input type="range" id="rps" min="100" max="6000" step="100" value="1200" data-cursor="drag">
+                                            <input type="range" id="rps" min="100" max="6000" step="100" value="1200">
                                             <div class="cl-ticks"><span>100</span><span class="mid">~5K · launch day</span><span>6K</span></div>
                                             <div class="cl-btns">
                                                 <button type="button" class="chip-btn danger" id="killPod">Kill a pod</button>
@@ -333,7 +293,7 @@
                         <div class="stop" aria-hidden="true"><span>04</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 04 · Observe</p>
+                                <p class="ch-kicker">Stop 4: observe</p>
                                 <h3>Observability &amp; the launch-day incident</h3>
                                 <p class="problem">See what a 5K-RPS service is doing without flooding the shared log cluster, and fix it the day it breaks.</p>
                             </div>
@@ -374,7 +334,7 @@
                         <div class="stop" aria-hidden="true"><span>05</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 05 · Migrate</p>
+                                <p class="ch-kicker">Stop 5: migrate</p>
                                 <h3>Azure → GCP migration</h3>
                                 <p class="problem">Move five production services and their databases across clouds without rewriting them, and without any job running twice.</p>
                             </div>
@@ -426,7 +386,7 @@
                         <div class="stop" aria-hidden="true"><span>06</span></div>
                         <div class="ch-copy">
                             <div class="ch-intro">
-                                <p class="ch-kicker" data-scramble>Stop 06 · Analyze</p>
+                                <p class="ch-kicker">Stop 6: analyze</p>
                                 <h3>iOL Pulse — analytics platform</h3>
                                 <p class="problem">Turn bookings, demand and rate-parity data into dashboards that load in seconds, not timeouts.</p>
                             </div>
@@ -491,8 +451,8 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">02</span>
                     <div>
-                        <p class="kicker" data-scramble>Experience · 2023 — now</p>
-                        <h2 class="sec-title">Where I've <em class="s">shipped.</em></h2>
+                        <p class="kicker">Experience, 2023 to now</p>
+                        <h2 class="sec-title">Where I've shipped.</h2>
                         <p class="sec-sub">My career as a commit graph. Open any commit for the full story, or filter by area.</p>
                     </div>
                 </header>
@@ -550,8 +510,8 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">03</span>
                     <div>
-                        <p class="kicker" data-scramble>Stack</p>
-                        <h2 class="sec-title">Tools I reach for, <em class="s">and where they ended up.</em></h2>
+                        <p class="kicker">Stack</p>
+                        <h2 class="sec-title">Tools I reach for, and where they ended up.</h2>
                         <p class="sec-sub">Hover a tool to see which systems it powers. Hover a system to see what it's made of.</p>
                     </div>
                 </header>
@@ -621,13 +581,13 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">04</span>
                     <div>
-                        <p class="kicker" data-scramble>Personal projects</p>
-                        <h2 class="sec-title">Things I build <em class="s">after hours.</em></h2>
+                        <p class="kicker">Personal projects</p>
+                        <h2 class="sec-title">Things I build after hours.</h2>
                     </div>
                 </header>
 
                 <div class="prj-grid">
-                    <article class="panel prj spot-card reveal" data-tilt>
+                    <article class="panel prj reveal">
                         <div class="prj-top">
                             <div>
                                 <div class="prj-id">PRJ-01 · Python · Django</div>
@@ -645,7 +605,7 @@
                         <div class="stack"><span>Django</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span><span>Razorpay</span><span>Google Drive API</span><span>Docker</span><span>Caddy</span></div>
                     </article>
 
-                    <article class="panel prj spot-card reveal d1" data-tilt>
+                    <article class="panel prj reveal d1">
                         <div class="prj-top">
                             <div>
                                 <div class="prj-id">PRJ-02 · DRF · Azure</div>
@@ -666,28 +626,28 @@
 
                 <div class="sub-head reveal">Earlier builds</div>
                 <ol class="builds">
-                    <li class="build reveal" data-img="/assets/images/MRUFresh/login_page.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/MRUFresh/login_page.png">
                         <span class="no">01</span>
                         <h4>MRU Freshers</h4>
                         <p>Fresher registration with emailed event passes generated in the background by Celery, and QR-code check-in at the door.</p>
                         <div class="stack"><span>Django</span><span>Celery</span><span>QR</span></div>
                         <img class="build-thumb" src="/assets/images/MRUFresh/login_page.png" alt="MRU Freshers login screen" loading="lazy">
                     </li>
-                    <li class="build reveal" data-img="/assets/images/Vaccine_tracker/vaccine_tracker_ss.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/Vaccine_tracker/vaccine_tracker_ss.png">
                         <span class="no">02</span>
                         <h4>Vaccine Tracker</h4>
                         <p>Polls the CoWIN API and emails alerts when free or paid vaccine slots open up nearby.</p>
                         <div class="stack"><span>Django</span><span>CoWIN API</span><span>Email</span></div>
                         <img class="build-thumb" src="/assets/images/Vaccine_tracker/vaccine_tracker_ss.png" alt="Vaccine Tracker slot alert email" loading="lazy">
                     </li>
-                    <li class="build reveal" data-img="/assets/images/content_aggregator/1.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/content_aggregator/1.png">
                         <span class="no">03</span>
                         <h4>Content Aggregator <a href="https://github.com/amarjeet2003/content-aggregator" target="_blank" rel="noopener" aria-label="Content Aggregator on GitHub" class="gh"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></h4>
                         <p>Pulls the latest Real Python podcast episodes on a schedule with django-apscheduler, with unit tests.</p>
                         <div class="stack"><span>Django</span><span>APScheduler</span><span>Tests</span></div>
                         <img class="build-thumb" src="/assets/images/content_aggregator/1.png" alt="Content Aggregator podcast feed" loading="lazy">
                     </li>
-                    <li class="build reveal" data-img="/assets/images/real-time_chat/dj-chat.png" data-cursor="peek">
+                    <li class="build reveal" data-img="/assets/images/real-time_chat/dj-chat.png">
                         <span class="no">04</span>
                         <h4>Real-Time Chat <a href="https://github.com/amarjeet2003/realtime-chatapp" target="_blank" rel="noopener" aria-label="Real-Time Chat on GitHub" class="gh"><svg aria-hidden="true"><use href="#i-gh"/></svg></a></h4>
                         <p>Create chat rooms and talk in real time, built with Django and AJAX.</p>
@@ -704,8 +664,8 @@
                 <header class="sec-head reveal">
                     <span class="sec-idx">05</span>
                     <div>
-                        <p class="kicker" data-scramble>About</p>
-                        <h2 class="sec-title">The hard parts are the <em class="s">fun</em> parts.</h2>
+                        <p class="kicker">About</p>
+                        <h2 class="sec-title">The hard parts are the fun parts.</h2>
                     </div>
                 </header>
                 <div class="about-grid">
@@ -741,15 +701,14 @@
         <section id="contact">
             <div class="container">
                 <div class="contact reveal">
-                    <div class="orbit" aria-hidden="true"></div>
-                    <p class="kicker" data-scramble>06 · Contact</p>
-                    <h2>Have a system that needs to <em class="s">scale?</em></h2>
+                    <p class="kicker">Contact</p>
+                    <h2>Have a system that needs to scale?</h2>
                     <p>I'm open to backend, platform and data engineering roles. Send a note — I usually reply within a day.</p>
                     <div class="contact-actions">
-                        <a href="mailto:amarjeetsingh4333@gmail.com" class="btn btn-solid" data-magnetic>Email me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <button type="button" class="btn btn-ghost" data-copy="amarjeetsingh4333@gmail.com" data-magnetic>Copy email</button>
-                        <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><svg aria-hidden="true"><use href="#i-in"/></svg> LinkedIn</a>
-                        <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic><svg aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a>
+                        <a href="mailto:amarjeetsingh4333@gmail.com" class="btn btn-solid">Email me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                        <button type="button" class="btn btn-ghost" data-copy="amarjeetsingh4333@gmail.com">Copy email</button>
+                        <a href="https://www.linkedin.com/in/amarjeet2003/" target="_blank" rel="noopener" class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-in"/></svg> LinkedIn</a>
+                        <a href="https://github.com/amarjeet2003" target="_blank" rel="noopener" class="btn btn-ghost"><svg aria-hidden="true"><use href="#i-gh"/></svg> GitHub</a>
                     </div>
                     <p class="mail">→ amarjeetsingh4333@gmail.com <span class="hide-sm">· or open the terminal (<kbd>~</kbd>) and type <code>sudo hire amarjeet</code></span></p>
                 </div>
@@ -758,10 +717,9 @@
     </main>
 
     <footer>
-        <div class="footmark" id="footmark" aria-hidden="true">amarjeet<em>.singh</em></div>
         <div class="container">
             <div class="foot">
-                <span>© <span id="year">2026</span> Amarjeet Singh · Hand-built with Vite, Three.js &amp; GSAP. No framework.</span>
+                <span>© <span id="year">2026</span> Amarjeet Singh · Hand-built with Vite, Three.js and GSAP. No framework.</span>
                 <span class="foot-links">
                     <button type="button" id="footTerm">Terminal ~</button>
                     <button type="button" id="footPalette">Search ⌘K</button>
@@ -796,7 +754,7 @@
     </div>
 
     <div class="term" id="term" role="dialog" aria-label="Terminal" aria-hidden="true">
-        <div class="term-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>amarjeet@portfolio: ~ — as-sh</span><button type="button" id="termClose" aria-label="Close terminal">esc</button></div>
+        <div class="term-head"><span>amarjeet@portfolio: ~ — as-sh</span><button type="button" id="termClose" aria-label="Close terminal">esc</button></div>
         <div class="term-out" id="termOut" aria-live="polite" data-lenis-prevent></div>
         <form class="term-in" id="termForm" autocomplete="off"><label for="termInput" class="ps1">amarjeet@portfolio:~$</label><input id="termInput" type="text" spellcheck="false" autocapitalize="off" autocorrect="off"></form>
     </div>

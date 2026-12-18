@@ -118,10 +118,9 @@ export function initHeroGL(canvas) {
     const cam = new PerspectiveCamera(48, 1, 0.1, 100);
 
     const setColors = () => {
-        const light = AS.theme() === 'light';
-        u.uBase.value.set(light ? '#2A2D33' : '#AEB4BE');
-        u.uHot.value.set(AS.c.signal || '#FF5A1F');
-        u.uOpacity.value = light ? 0.5 : 0.9;
+        u.uBase.value.set(AS.c.cobalt || '#8CB8FF').multiplyScalar(0.8);
+        u.uHot.value.set(AS.c.signal || '#C8FF3D');
+        u.uOpacity.value = 0.85;
     };
     setColors();
 
@@ -155,7 +154,7 @@ export function initHeroGL(canvas) {
         const sp = hero ? Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))) : 0;
         cam.position.set(Math.sin(t * 0.05) * 0.6, 2.35 + sp * 2.2, 8.2 - sp * 1.5);
         cam.lookAt(0, 0.15 - sp * 1.2, -7.5);
-        u.uOpacity.value = (AS.theme() === 'light' ? 0.5 : 0.9) * (1 - sp * 0.65);
+        u.uOpacity.value = 0.85 * (1 - sp * 0.65);
     };
     const render = () => { place(); renderer.render(scene, cam); };
     const frame = (now) => {
@@ -178,9 +177,8 @@ export function initHeroGL(canvas) {
 
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; kick(); }).observe(canvas);
     document.addEventListener('visibilitychange', kick);
-    AS.on('theme', () => { setColors(); if (AS.reduce) render(); });
-    const go = () => { started = true; canvas.classList.add('ready'); };
-    if (AS.booted) go(); else AS.on('boot:done', () => setTimeout(go, 300));
+    started = true;
+    canvas.classList.add('ready');
 
     if (AS.reduce) { t = 6; u.uTime.value = t; canvas.classList.add('ready'); render(); addEventListener('resize', () => requestAnimationFrame(render)); }
     else kick();

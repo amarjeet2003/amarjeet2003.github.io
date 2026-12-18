@@ -130,7 +130,6 @@ export function initSysmap() {
     };
 
     loop(cv, draw);
-    AS.on('theme', () => draw(0));
 
     const showTip = (n, e) => {
         if (!n) { tip.classList.remove('on'); return; }
@@ -145,9 +144,9 @@ export function initSysmap() {
     cv.style.pointerEvents = 'auto';
     cv.addEventListener('pointermove', (e) => {
         const n = hitTest(toV(e));
-        if (n !== hover) { hover = n; cv.style.cursor = n ? 'pointer' : ''; AS.setCursor(n ? 'jump' : ''); }
+        if (n !== hover) { hover = n; cv.style.cursor = n ? 'pointer' : ''; }
         showTip(n, e);
     });
-    cv.addEventListener('pointerleave', () => { hover = null; showTip(null); AS.setCursor(''); });
+    cv.addEventListener('pointerleave', () => { hover = null; showTip(null); });
     cv.addEventListener('click', (e) => { const n = hitTest(toV(e)); if (n) AS.go(n.go); });
 }

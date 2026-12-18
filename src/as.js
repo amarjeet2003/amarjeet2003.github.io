@@ -5,12 +5,11 @@ export const AS = {
     fine: matchMedia('(hover: hover) and (pointer: fine)').matches,
     c: {},
     lenis: null,
-    setCursor() { },
 };
 
 export const EMAIL = 'amarjeetsingh4333@gmail.com';
 export const FONT_MONO = '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace';
-export const FONT_DISPLAY = '"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
+export const FONT_DISPLAY = '"Host Grotesk Variable", "Host Grotesk", system-ui, sans-serif';
 
 export const $ = (s, c = document) => c.querySelector(s);
 export const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -37,7 +36,7 @@ export function readColors() {
 AS.go = (target) => {
     const el = typeof target === 'string' ? document.getElementById(target) : target;
     if (!el) return;
-    if (AS.lenis) AS.lenis.scrollTo(el, { offset: -72, duration: 1.4 });
+    if (AS.lenis) AS.lenis.scrollTo(el, { offset: -72, duration: 1.2 });
     else el.scrollIntoView({ behavior: AS.reduce ? 'auto' : 'smooth', block: 'start' });
 };
 

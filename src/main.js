@@ -37,5 +37,5 @@ if (gl) {
     'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 800 }) : setTimeout(load, 200);
 }
 
-console.log('%cAS', 'font: 700 28px system-ui; color: #FF5A1F', '\nLike poking at systems? Press ~ for a terminal, or ⌘K.\n— Amarjeet');
+console.log('%cAS', 'font: 700 28px system-ui; color: #C8FF3D', '\nLike poking at systems? Press ~ for a terminal, or ⌘K.\n— Amarjeet');
 window.AS = AS;
